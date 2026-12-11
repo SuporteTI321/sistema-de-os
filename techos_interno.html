@@ -687,7 +687,7 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
 <div class="toast" id="toast"></div>
 <script>
 const CHAVE_TECHOS_LOCAL="techos-sistema-os-v1";
-const CONFIG_FIREBASE={apiKey:"",authDomain:"",projectId:"",appId:""};
+const CONFIG_FIREBASE={apiKey:"",authDomain:"sistema-de-os-bb056.firebaseapp.com",projectId:"sistema-de-os-bb056",appId:""};
 const firebaseAtivo=!!(CONFIG_FIREBASE.apiKey&&CONFIG_FIREBASE.projectId);
 let usuarioFirebase=null,syncTimer=null;
 function salvarLocal(){try{localStorage.setItem(CHAVE_TECHOS_LOCAL,JSON.stringify({version:1,data:data,equipmentOptions:equipmentOptions}));}catch(e){}sincronizarNuvemDebounced();}

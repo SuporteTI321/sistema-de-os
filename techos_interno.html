@@ -697,36 +697,15 @@ async function baixarEstadoNuvem(){try{const url=`https://firestore.googleapis.c
 function mostrarUsuarioFirebase(){const u=document.getElementById("fbUsuario"),b=document.getElementById("btnSairFb");if(u)u.textContent=usuarioFirebase?`Conectado: ${usuarioFirebase.email}`:"";if(b)b.hidden=!usuarioFirebase;}
 async function entrarFirebase(e){e.preventDefault();const email=document.getElementById("loginEmail").value.trim(),senha=document.getElementById("loginSenha").value;try{const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${CONFIG_FIREBASE.apiKey}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,password:senha,returnSecureToken:true})});const j=await r.json();if(!r.ok)throw new Error("login");usuarioFirebase={uid:j.localId,email:j.email,idToken:j.idToken};try{localStorage.setItem("techos-firebase-sessao",JSON.stringify({uid:j.localId,email:j.email,idToken:j.idToken,refreshToken:j.refreshToken,expiraEm:Date.now()+(+j.expiresIn||3600)*1000}));}catch(err){}document.getElementById("loginBg").classList.remove("show");mostrarUsuarioFirebase();await baixarEstadoNuvem();toast("Login realizado.");}catch(err){toast("Falha no login: verifique e-mail e senha.");}}
 function sairFirebase(){usuarioFirebase=null;try{localStorage.removeItem("techos-firebase-sessao");}catch(e){}location.reload();}
-async function descobrirConfigFirebase(){if(firebaseAtivo)return true;if(!CONFIG_FIREBASE.projectId)return false;try{const r=await fetch(`https://${CONFIG_FIREBASE.projectId}.firebaseapp.com/__/firebase/init.json`);if(!r.ok)return false;const cfg=await r.json();if(cfg.apiKey&&cfg.appId){CONFIG_FIREBASE.apiKey=cfg.apiKey;CONFIG_FIREBASE.appId=cfg.appId;if(cfg.authDomain)CONFIG_FIREBASE.authDomain=cfg.authDomain;firebaseAtivo=true;return true;}}catch(e){}return false;}
+async function descobrirConfigFirebase(){if(firebaseAtivo)return true;if(!CONFIG_FIREBASE.projectId||!/^https?:$/.test(location.protocol))return false;try{const r=await fetch(`https://${CONFIG_FIREBASE.projectId}.firebaseapp.com/__/firebase/init.json`);if(!r.ok)return false;const cfg=await r.json();if(cfg.apiKey&&cfg.appId){CONFIG_FIREBASE.apiKey=cfg.apiKey;CONFIG_FIREBASE.appId=cfg.appId;if(cfg.authDomain)CONFIG_FIREBASE.authDomain=cfg.authDomain;firebaseAtivo=true;return true;}}catch(e){}return false;}
 async function iniciarFirebase(){if(!firebaseAtivo)await descobrirConfigFirebase();if(!firebaseAtivo)return;let sessao=null;try{sessao=JSON.parse(localStorage.getItem("techos-firebase-sessao"));}catch(e){}if(sessao&&sessao.idToken&&sessao.expiraEm>Date.now()){usuarioFirebase=sessao;mostrarUsuarioFirebase();await baixarEstadoNuvem();}else{document.getElementById("loginBg").classList.add("show");}}
 function redefinirDados(){if(!confirm("Redefinir todos os dados para o padrão?"))return;try{localStorage.removeItem(CHAVE_TECHOS_LOCAL);}catch(e){}location.reload();}
 const data={
- requests:[
- {id:125,person:"João Silva",sector:"Recursos Humanos",subject:"Notebook não liga",equipment:"Notebook Dell",asset:"PAT00125",date:"2026-12-10",end:"2026-12-11",due:"24H",priority:"Alta",status:"Em atendimento",tech:"Marcos Almeida"},
- {id:124,person:"Ana Souza",sector:"Financeiro",subject:"Impressora com falha",equipment:"Impressora HP",asset:"PAT00087",date:"2026-12-10",end:"2026-12-11",due:"36H",priority:"Média",status:"Aguardando peça",tech:"Pedro Costa"},
- {id:123,person:"Carlos Lima",sector:"Comercial",subject:"Computador lento",equipment:"Desktop Lenovo",asset:"PAT00042",date:"2026-12-10",end:"2026-12-13",due:"72H",priority:"Baixa",status:"Aberta",tech:"A definir"},
- {id:122,person:"Maria Santos",sector:"Diretoria",subject:"Nobreak emitindo alarme",equipment:"Nobreak SMS",asset:"PAT00019",date:"2026-12-10",end:"2026-12-10",due:"8H",priority:"Alta",status:"Concluída",tech:"Marcos Almeida"}
- ],
- employees:[
- {name:"João Silva",loja:"Loja 01",sector:"Recursos Humanos",tickets:3},
- {name:"Ana Souza",loja:"Loja 02",sector:"Financeiro",tickets:2},
- {name:"Carlos Lima",loja:"Loja 01",sector:"Comercial",tickets:1},
- {name:"Maria Santos",loja:"Loja 03",sector:"Diretoria",tickets:4}
- ],
- tasks:[
- {id:1,title:"Conferir backup dos servidores",note:"Rotina diária das 08h",owner:"Marcos Almeida",store:"Loja 01",date:"2026-12-10",end:"2026-12-10",due:"8H",priority:"Alta",status:"Concluída"},
- {id:2,title:"Testar nobreaks das lojas",note:"Verificar alarme e autonomia",owner:"Pedro Costa",store:"Loja 02",date:"2026-12-10",end:"2026-12-11",due:"24H",priority:"Alta",status:"Em Execução"},
- {id:3,title:"Atualizar antivírus dos caixas",note:"PDVs 1 a 4",owner:"Marcos Almeida",store:"Loja 01",date:"2026-12-10",end:"2026-12-12",due:"72H",priority:"Média",status:"Pendente"},
- {id:4,title:"Limpar fila de impressão",note:"Impressora do financeiro",owner:"Ana Souza",store:"Loja 02",date:"2026-12-10",end:"2026-12-10",due:"8H",priority:"Baixa",status:"Concluída"},
- {id:5,title:"Revisar cabos do PDV 3",note:"Mal contato no leitor",owner:"Pedro Costa",store:"Loja 03",date:"2026-12-10",end:"2026-12-11",due:"36H",priority:"Média",status:"Aguardando Peça"},
- {id:6,title:"Registrar chamados pendentes no sistema",note:"Fechamento do dia",owner:"Marcos Almeida",store:"Loja 01",date:"2026-12-10",end:"2026-12-10",due:"7 DIAS",priority:"Baixa",status:"Concluída"}
- ], equipment:[
- {asset:"PAT00125",type:"Notebook",model:"Dell Latitude 5420",sector:"Recursos Humanos",owner:"João Silva",condition:"Em manutenção"},
- {asset:"PAT00087",type:"Impressora",model:"HP LaserJet Pro",sector:"Financeiro",owner:"Ana Souza",condition:"Aguardando peça"},
- {asset:"PAT00042",type:"Desktop",model:"Lenovo ThinkCentre",sector:"Comercial",owner:"Carlos Lima",condition:"Em uso"},
- {asset:"PAT00019",type:"Nobreak",model:"SMS 1200VA",sector:"Diretoria",owner:"Maria Santos",condition:"Em uso"},
- {asset:"PAT00031",type:"Monitor",model:"Dell P2419H",sector:"Contabilidade",owner:"Paulo Reis",condition:"Em uso"}
- ]};
+ requests:[],
+ employees:[],
+ tasks:[],
+ equipment:[]
+};
 try{const __salvo=JSON.parse(localStorage.getItem(CHAVE_TECHOS_LOCAL));if(__salvo&&__salvo.version===1&&__salvo.data&&Array.isArray(__salvo.data.requests)&&Array.isArray(__salvo.data.employees)&&Array.isArray(__salvo.data.tasks)&&Array.isArray(__salvo.data.equipment)){data.requests=__salvo.data.requests;data.employees=__salvo.data.employees;data.tasks=__salvo.data.tasks;data.equipment=__salvo.data.equipment;}}catch(e){}
 const statusClass=s=>({"Aberta":"open","Em atendimento":"progress","Aguardando peça":"waiting","Concluída":"done"}[s]||"open");
 const prioClass=p=>p==="Urgente"?"urgent":p==="Alta"?"high":p==="Média"?"medium":"low";

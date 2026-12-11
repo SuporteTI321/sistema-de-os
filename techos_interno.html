@@ -688,7 +688,7 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
 <script>
 const CHAVE_TECHOS_LOCAL="techos-sistema-os-v1";
 const CONFIG_FIREBASE={apiKey:"",authDomain:"sistema-de-os-bb056.firebaseapp.com",projectId:"sistema-de-os-bb056",appId:""};
-const firebaseAtivo=!!(CONFIG_FIREBASE.apiKey&&CONFIG_FIREBASE.projectId);
+let firebaseAtivo=!!(CONFIG_FIREBASE.apiKey&&CONFIG_FIREBASE.projectId);
 let usuarioFirebase=null,syncTimer=null;
 function salvarLocal(){try{localStorage.setItem(CHAVE_TECHOS_LOCAL,JSON.stringify({version:1,data:data,equipmentOptions:equipmentOptions}));}catch(e){}sincronizarNuvemDebounced();}
 function sincronizarNuvemDebounced(){if(!firebaseAtivo||!usuarioFirebase?.idToken)return;clearTimeout(syncTimer);syncTimer=setTimeout(sincronizarNuvem,800);}
@@ -697,7 +697,8 @@ async function baixarEstadoNuvem(){try{const url=`https://firestore.googleapis.c
 function mostrarUsuarioFirebase(){const u=document.getElementById("fbUsuario"),b=document.getElementById("btnSairFb");if(u)u.textContent=usuarioFirebase?`Conectado: ${usuarioFirebase.email}`:"";if(b)b.hidden=!usuarioFirebase;}
 async function entrarFirebase(e){e.preventDefault();const email=document.getElementById("loginEmail").value.trim(),senha=document.getElementById("loginSenha").value;try{const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${CONFIG_FIREBASE.apiKey}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,password:senha,returnSecureToken:true})});const j=await r.json();if(!r.ok)throw new Error("login");usuarioFirebase={uid:j.localId,email:j.email,idToken:j.idToken};try{localStorage.setItem("techos-firebase-sessao",JSON.stringify({uid:j.localId,email:j.email,idToken:j.idToken,refreshToken:j.refreshToken,expiraEm:Date.now()+(+j.expiresIn||3600)*1000}));}catch(err){}document.getElementById("loginBg").classList.remove("show");mostrarUsuarioFirebase();await baixarEstadoNuvem();toast("Login realizado.");}catch(err){toast("Falha no login: verifique e-mail e senha.");}}
 function sairFirebase(){usuarioFirebase=null;try{localStorage.removeItem("techos-firebase-sessao");}catch(e){}location.reload();}
-async function iniciarFirebase(){if(!firebaseAtivo)return;let sessao=null;try{sessao=JSON.parse(localStorage.getItem("techos-firebase-sessao"));}catch(e){}if(sessao&&sessao.idToken&&sessao.expiraEm>Date.now()){usuarioFirebase=sessao;mostrarUsuarioFirebase();await baixarEstadoNuvem();}else{document.getElementById("loginBg").classList.add("show");}}
+async function descobrirConfigFirebase(){if(firebaseAtivo)return true;if(!CONFIG_FIREBASE.projectId)return false;try{const r=await fetch(`https://${CONFIG_FIREBASE.projectId}.firebaseapp.com/__/firebase/init.json`);if(!r.ok)return false;const cfg=await r.json();if(cfg.apiKey&&cfg.appId){CONFIG_FIREBASE.apiKey=cfg.apiKey;CONFIG_FIREBASE.appId=cfg.appId;if(cfg.authDomain)CONFIG_FIREBASE.authDomain=cfg.authDomain;firebaseAtivo=true;return true;}}catch(e){}return false;}
+async function iniciarFirebase(){if(!firebaseAtivo)await descobrirConfigFirebase();if(!firebaseAtivo)return;let sessao=null;try{sessao=JSON.parse(localStorage.getItem("techos-firebase-sessao"));}catch(e){}if(sessao&&sessao.idToken&&sessao.expiraEm>Date.now()){usuarioFirebase=sessao;mostrarUsuarioFirebase();await baixarEstadoNuvem();}else{document.getElementById("loginBg").classList.add("show");}}
 function redefinirDados(){if(!confirm("Redefinir todos os dados para o padrão?"))return;try{localStorage.removeItem(CHAVE_TECHOS_LOCAL);}catch(e){}location.reload();}
 const data={
  requests:[

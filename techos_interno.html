@@ -72,13 +72,6 @@ nav{display:grid;gap:4px}
   background:linear-gradient(90deg,rgba(217,45,32,.28),rgba(217,45,32,.05));
   color:#fff;box-shadow:inset 3px 0 0 #f04438;
 }
-.aside-foot{
-  margin-top:auto;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
-  padding:13px;border-radius:12px;color:#9db0c8;font-size:11.5px;line-height:1.6;
-}
-.aside-foot b{color:#fff;display:flex;align-items:center;gap:7px;margin-bottom:4px;font-size:11.5px}
-.aside-foot b::before{content:"";width:6px;height:6px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 3px rgba(53,208,127,.18)}
-
 main{min-width:0}
 header{
   height:72px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);
@@ -516,7 +509,7 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
   .layout{grid-template-columns:76px 1fr}
   aside{align-items:center;padding:20px 9px}
   .brand{padding:0}
-  .brand div:last-child,.nav-caption,.nav span:last-child,.aside-foot{display:none}
+  .brand div:last-child,.nav-caption,.nav span:last-child{display:none}
   .nav-groups{width:100%;align-items:center}
   .nav{width:54px;justify-content:center;padding:13px 0}
   .cards,.kpis{grid-template-columns:repeat(2,1fr)}
@@ -527,7 +520,7 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
     position:sticky;top:0;z-index:9;height:auto;flex-direction:row;align-items:center;gap:10px;
     padding:9px 12px;overflow-x:auto;overflow-y:hidden;
   }
-  .brand,.nav-caption,.aside-foot{display:none}
+  .brand,.nav-caption{display:none}
   .nav-groups{flex-direction:row;gap:6px;margin-top:0;width:auto}
   .nav-group{display:contents}
   nav{display:flex;gap:6px;min-width:max-content}
@@ -580,6 +573,7 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
         <button class="nav" data-view="equipment"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="18.4" height="12.4" rx="2"/><path d="M9 20.4h6M12 16.4v4"/></svg></span><span>Equipamentos</span></button>
         <button class="nav" data-view="reports"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><rect x="7.5" y="11" width="3.2" height="6" rx="1"/><rect x="13.4" y="7.5" width="3.2" height="9.5" rx="1"/></svg></span><span>Relatórios</span></button>
         <button class="nav" id="navUsuarios" data-view="usuarios" style="display:none"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.8 19a5.2 5.2 0 0 1 10.4 0"/><path d="M17.5 8.5v6M14.5 11.5h6"/></svg></span><span>Usuários</span></button>
+        <button class="nav" id="navConfiguracao" data-view="configuracao"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7M17 6h3M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="14" cy="6" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg></span><span>Configuração</span></button>
       </nav>
     </div>
     <div class="nav-group">
@@ -589,7 +583,6 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
       </nav>
     </div>
   </div>
-  <div class="aside-foot"><b>Uso interno da empresa</b>Ambiente demonstrativo para abertura e acompanhamento de chamados do setor de TI.<br><button type="button" id="btnRedefinir" class="linkbtn" style="color:#f97066;margin-top:8px;padding:0" onclick="redefinirDados()">Redefinir dados</button><br><span id="fbUsuario" style="display:block;margin-top:6px;color:#8fa4bf"></span><button type="button" id="btnSairFb" class="linkbtn" style="color:#f97066;margin-top:4px;padding:0" onclick="sairFirebase()" hidden>Sair da nuvem</button></div>
 </aside>
 <main>
 <header><div class="crumb">TechOS / <b id="crumb">Painel principal</b></div><div class="profile"><div class="avatar" id="perfilAvatar">TI</div><div><b id="perfilNome">Administrador de TI</b><small id="perfilNivel">Departamento de Tecnologia</small></div></div></header>
@@ -689,6 +682,21 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
     <div class="heading"><div><h1>Usuários da aplicação</h1><p class="sub">Contas de acesso ao Sistema de OS e o nível de uso de cada usuário.</p></div><button class="btn primary" onclick="abrirUsuarioModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Novo usuário</button></div>
     <div class="panel"><div class="panel-head"><h2>Usuários cadastrados</h2><input class="control search" id="userSearch" placeholder="Buscar usuário, e-mail ou nível..." oninput="renderUsuarios()"></div><div class="table-wrap"><table><thead><tr><th>USUÁRIO</th><th>E-MAIL</th><th>NÍVEL DE ACESSO</th><th class="action-col">AÇÃO</th></tr></thead><tbody id="userBody"></tbody></table></div><p class="muted" style="font-size:11px;margin-top:16px">Níveis de uso: <b>Administrador</b> (acesso total, incluindo esta tela), <b>Técnico</b> (uso operacional de chamados, equipamentos e tarefas) e <b>Visualizador</b> (somente leitura).</p></div>
   </section>
+
+  <section class="view" id="configuracao">
+    <div class="heading"><div><h1>Configuração</h1><p class="sub">Sessão, conexão e ações de dados da aplicação.</p></div></div>
+    <div class="panel"><div class="panel-head"><h2>Sessão e dados</h2></div>
+      <p style="margin:0 0 6px"><b>Uso interno da empresa</b></p>
+      <p class="muted" style="margin:0 0 18px;font-size:12.5px">Ambiente demonstrativo para abertura e acompanhamento de chamados do setor de TI.</p>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:13px">
+        <div><b>Conexão:</b> <span id="fbUsuario" class="muted">Não conectado</span></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" id="btnSairFb" class="btn outline" onclick="sairFirebase()" hidden>Sair da nuvem</button>
+          <button type="button" id="btnRedefinir" class="btn outline" style="color:var(--danger)" onclick="redefinirDados()">Redefinir dados</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 </main>
 </div>
@@ -786,7 +794,7 @@ function render(){
  document.getElementById("dashLegend").innerHTML=vals.map(([name,n,color])=>`<div class="legend-row"><span class="dot" style="background:${color}"></span><span>${esc(name)}</span><b>${n} · ${share(n)}%</b></div>`).join("");
   renderUsuarios(); aplicarNivelAcesso(); salvarLocal(); reaplicarFiltros();
 }
-function go(id){if(id==="usuarios"&&nivelAtual()!=="Administrador"){toast("Apenas administradores acessam a tela de usuários.");return;}document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));document.getElementById("crumb").textContent=({dashboard:"Painel principal",tasks:"Tarefas diárias",orders:"Ordens de serviço",employees:"Colaboradores",equipment:"Equipamentos",reports:"Relatórios",usuarios:"Usuários"})[id];}
+function go(id){if(id==="usuarios"&&nivelAtual()!=="Administrador"){toast("Apenas administradores acessam a tela de usuários.");return;}document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));document.getElementById("crumb").textContent=({dashboard:"Painel principal",tasks:"Tarefas diárias",orders:"Ordens de serviço",employees:"Colaboradores",equipment:"Equipamentos",reports:"Relatórios",usuarios:"Usuários",configuracao:"Configuração"})[id];}
 document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>go(n.dataset.view)));
 function filterTable(inputId,selectId,bodyId){const q=(document.getElementById(inputId)?.value||"").toLowerCase(),s=document.getElementById(selectId)?.value||"";document.querySelectorAll(`#${bodyId} tr`).forEach(tr=>{const text=tr.innerText.toLowerCase();tr.style.display=text.includes(q)&&(!s||text.includes(s.toLowerCase()))?"":"none";});}
 function reaplicarFiltros(){filterTable("orderSearch","orderFilter","orderBody");filterTable("employeeSearch",null,"employeeBody");filterTable("equipmentSearch",null,"equipmentBody");}

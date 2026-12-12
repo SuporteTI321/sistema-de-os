@@ -421,6 +421,7 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
 .novo-bg{z-index:40}
 .novo-modal{width:min(420px,100%)}
 .novo-unidade{margin-top:12px}
+#novoUnidadeWrap[hidden]{display:none!important}
 .modal{
   background:#fff;width:min(720px,100%);border-radius:var(--radius);overflow:hidden;
   box-shadow:var(--shadow-lg);animation:pop .18s ease-out;
@@ -860,7 +861,7 @@ function addEquipmentOption(field,value){value=String(value||"").trim();if(!valu
 /* Janela flutuante "Nova opção" dos menus suspensos */
 let novoTargetField=null,novoPreviousValue="";
 function formatarPrazoManual(texto,unidade){const m=String(texto||"").trim().match(/^(\d+)\s*(h|hs|hora|horas|d|dia|dias)?$/i);if(!m)return String(texto||"").trim();const n=parseInt(m[1],10);const ehDias=m[2]?/^d/i.test(m[2]):unidade==="DIAS";return ehDias?(n===1?"1 DIA":`${n} DIAS`):`${n}H`;}
-function openNovoWindow(field){const sel=document.querySelector(`#dynamicForm select[name="${field}"]`);novoTargetField=field;novoPreviousValue=sel&&sel.value!=="__novo__"?sel.value:"";const rotulo=((configs.equipment.fields.find(f=>f[0]===field)||configs.request.fields.find(f=>f[0]===field)||configs.task.fields.find(f=>f[0]===field))||[])[1]||field;document.getElementById("novoTitle").textContent=`Nova opção — ${rotulo}`;const input=document.getElementById("novoInput");input.value="";document.getElementById("novoUnidadeWrap").hidden=field!=="due";document.getElementById("novoUnidade").value="H";input.placeholder=field==="due"?"Ex.: 48 para horas ou 3 para dias":"Digite o nome da nova opção";closeCustomSelects(null);document.getElementById("novoBg").classList.add("show");input.focus();}
+function openNovoWindow(field){const sel=document.querySelector(`#dynamicForm select[name="${field}"]`);novoTargetField=field;novoPreviousValue=sel&&sel.value!=="__novo__"?sel.value:"";const rotulo=((configs.equipment.fields.find(f=>f[0]===field)||configs.request.fields.find(f=>f[0]===field)||configs.task.fields.find(f=>f[0]===field))||[])[1]||field;document.getElementById("novoTitle").textContent=`Nova opção — ${rotulo}`;const input=document.getElementById("novoInput");input.value="";const uw=document.getElementById("novoUnidadeWrap");uw.hidden=field!=="due";uw.style.display=field==="due"?"":"none";document.getElementById("novoUnidade").value="H";input.placeholder=field==="due"?"Ex.: 48 para horas ou 3 para dias":"Digite o nome da nova opção";closeCustomSelects(null);document.getElementById("novoBg").classList.add("show");input.focus();}
 function closeNovoWindow(){const field=novoTargetField;document.getElementById("novoBg").classList.remove("show");novoTargetField=null;if(field)rebuildEquipSelect(field,novoPreviousValue||"");}
 function confirmNovoWindow(e){e.preventDefault();const input=document.getElementById("novoInput");let valor=input.value.trim();if(novoTargetField==="due")valor=formatarPrazoManual(valor,document.getElementById("novoUnidade").value);if(!valor){toast("Digite o nome da nova opção.");input.focus();return;}const campoNovo=novoTargetField;if(addEquipmentOption(campoNovo,valor)){document.getElementById("novoBg").classList.remove("show");novoTargetField=null;if(campoNovo==="due")atualizarFimPeloPrazo();}else{input.select();input.focus();}}
 document.getElementById("novoBg").addEventListener("click",e=>{if(e.target.id==="novoBg")closeNovoWindow();});

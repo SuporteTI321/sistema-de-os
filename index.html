@@ -145,6 +145,13 @@ h2{font-size:15px;margin:0;font-weight:700;letter-spacing:-.01em}
 #orders td:first-child,#orders th:first-child,#employees td:first-child,#employees th:first-child,#equipment td:first-child,#equipment th:first-child,#usuarios td:first-child,#usuarios th:first-child{padding-left:20px}
 #orders td:last-child,#orders th:last-child,#employees td:last-child,#employees th:last-child,#equipment td:last-child,#equipment th:last-child,#usuarios td:last-child,#usuarios th:last-child{padding-right:20px}
 #usuarios .panel>p{padding-left:20px;padding-right:20px}
+#orders .panel,#employees .panel,#equipment .panel,#usuarios .panel{margin-left:-32px;margin-right:-32px}
+@media(max-width:680px){
+#orders .panel,#employees .panel,#equipment .panel,#usuarios .panel{margin-left:-16px;margin-right:-16px}
+}
+@media print{
+#orders .panel,#employees .panel,#equipment .panel,#usuarios .panel{margin-left:0;margin-right:0}
+}
 
 /* ===== Cards ===== */
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}

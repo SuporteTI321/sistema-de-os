@@ -894,7 +894,7 @@ function setupEquipmentSelects(){
   btn.innerHTML=`<span class="cs-value placeholder">Selecione...</span><svg class="cs-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
   const menu=document.createElement("div");menu.className="cs-menu";menu.hidden=true;
   wrap.appendChild(btn);wrap.appendChild(menu);wrap.appendChild(sel);
-  renderCustomMenu(field);syncCustomLabel(field);
+  rebuildEquipSelect(field,sel.value);
   btn.addEventListener("click",e=>{e.stopPropagation();const willOpen=menu.hidden;closeCustomSelects(wrap);if(willOpen){menu.hidden=false;wrap.classList.add("open");posicionarMenuFlutuante(wrap,menu);requestAnimationFrame(()=>posicionarMenuFlutuante(wrap,menu));setTimeout(()=>{if(!menu.hidden)posicionarMenuFlutuante(wrap,menu);},200);syncCustomLabel(field);}else{menu.hidden=true;wrap.classList.remove("open","open-up");}btn.setAttribute("aria-expanded",String(!menu.hidden));});
   menu.addEventListener("click",e=>{
    const trash=e.target.closest(".cs-trash");

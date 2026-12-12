@@ -366,61 +366,37 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
 .prio-pill.low{background:#e6f7f0}
 .icon-btn.ok{color:#0b8a5f;border-color:#bfe8d8}
 .icon-btn.ok:hover{background:#e6f7f0}
-.kanban{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:stretch}
-.kcol{background:#f8fafd;border:1px solid var(--line);border-radius:16px;padding:14px;min-height:160px;display:flex;flex-direction:column}
-.kcol.drag-over{outline:2px dashed var(--brand);outline-offset:-6px;background:#eef4ff}
-.kcol-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--line-2)}
-.kcol-head h3{margin:0;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#526176}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
+.kcol{background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:140px;display:flex;flex-direction:column}
+.kcol.drag-over{outline:2px dashed var(--brand);outline-offset:-4px;background:#fff}
+.kcol-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.kcol-head h3{margin:0;font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#344054}
 .kcol-head small{display:block;margin-top:2px;font-size:11px;font-weight:500;color:var(--muted)}
-.kcount{background:#fef3f2;color:#b42318;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;min-width:26px;text-align:center;display:inline-block}
+.kcount{background:#eef2f6;color:#475467;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;min-width:26px;text-align:center;display:inline-block}
 .kcol[data-status="Pendente"]{border-top:3px solid #98a2b3}
-.kcol[data-status="Pendente"] .kcol-head h3{color:#475467}
-.kcol[data-status="Pendente"] .kcount{background:#eef2f6;color:#475467}
-.kcol[data-status="Em Execução"]{border-top:3px solid #2f6bff;background:#f5f9ff}
-.kcol[data-status="Em Execução"] .kcol-head h3{color:#175cd3}
-.kcol[data-status="Em Execução"] .kcount{background:#eef4ff;color:#175cd3}
-.kcol[data-status="Aguardando Peça"]{border-top:3px solid #dc8a03;background:#fffaf2}
-.kcol[data-status="Aguardando Peça"] .kcol-head h3{color:#b54708}
-.kcol[data-status="Aguardando Peça"] .kcount{background:#fff1e6;color:#b54708}
-.kcol[data-status="Concluída"]{border-top:3px solid #12b76a;background:#f3fbf6}
-.kcol[data-status="Concluída"] .kcol-head h3{color:#067647}
-.kcol[data-status="Concluída"] .kcount{background:#e6f7f0;color:#067647}
-.kcol[data-status="Vencido"]{border-top:3px solid #d92d20;background:#fff5f5}
-.kcol[data-status="Vencido"] .kcol-head h3{color:#b42318}
-.kcol[data-status="Vencido"] .kcount{background:#fdecec;color:#b42318}
-.kcard.st-pendente{border-left-color:#98a2b3;background:#f8fafc}
-.kcard.st-execucao{border-left-color:#2f6bff;background:#f5f9ff}
-.kcard.st-aguardando{border-left-color:#dc8a03;background:#fffaf2}
-.kcard.st-vencido{border-left-color:#d92d20;background:#fff5f5}
-.kcard.st-concluida{border-left-color:#12b76a;background:#f3fbf6}
-.kcard.st-pendente .prazo-pill{background:#eef2f6;color:#475467}
-.kcard.st-execucao .prazo-pill{background:#eef4ff;color:#175cd3}
-.kcard.st-aguardando .prazo-pill{background:#fff1e6;color:#b54708}
-.kcard.st-vencido .prazo-pill{background:#fdecec;color:#b42318}
-.kcard.st-concluida .prazo-pill{background:#e6f7f0;color:#067647}
-.kcards{display:grid;gap:12px;flex:1;align-content:start}
-.kcard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm);cursor:grab;position:relative;transition:box-shadow .15s ease,transform .15s ease}
-.kcard .task-edit-btn b{font-size:14.5px;line-height:1.35;font-weight:800;color:var(--ink-2)}
+.kcol[data-status="Em Execução"]{border-top:3px solid #2f6bff}
+.kcol[data-status="Aguardando Peça"]{border-top:3px solid #dc8a03}
+.kcol[data-status="Vencido"]{border-top:3px solid #d92d20}
+.kcol[data-status="Concluída"]{border-top:3px solid #12b76a}
+.kcards{display:grid;gap:8px;flex:1;align-content:start}
+.kcard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow-sm);cursor:grab;position:relative}
+.kcard.st-pendente{border-left-color:#98a2b3}
+.kcard.st-execucao{border-left-color:#2f6bff}
+.kcard.st-aguardando{border-left-color:#dc8a03}
+.kcard.st-vencido{border-left-color:#d92d20}
+.kcard.st-concluida{border-left-color:#12b76a}
+.kcard .task-edit-btn b{font-size:13px;line-height:1.35;font-weight:700}
 .kcard .icon-btn{width:32px;height:32px;min-height:32px}
 .kcard .icon-btn svg{width:16px;height:16px;flex:none}
-.kcard::before{content:"";position:absolute;top:8px;right:10px;width:14px;height:20px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='20' viewBox='0 0 14 20'%3E%3Ccircle cx='4' cy='4' r='1.6' fill='%23c2ccdb'/%3E%3Ccircle cx='10' cy='4' r='1.6' fill='%23c2ccdb'/%3E%3Ccircle cx='4' cy='10' r='1.6' fill='%23c2ccdb'/%3E%3Ccircle cx='10' cy='10' r='1.6' fill='%23c2ccdb'/%3E%3Ccircle cx='4' cy='16' r='1.6' fill='%23c2ccdb'/%3E%3Ccircle cx='10' cy='16' r='1.6' fill='%23c2ccdb'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center}
-.kcard .task-edit-btn{padding-right:20px}
 .kcard:active{cursor:grabbing}
-.kcard:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
 .kcard.dragging{opacity:.45}
-.kcard.pz-8{border-left-color:#b42318;background:#fef3f2}
-.kcard.pz-24{border-left-color:#b54708;background:#fff6ed}
-.kcard.pz-36{border-left-color:#8a6d00;background:#fdfbe8}
-.kcard.pz-72{border-left-color:#067647;background:#f1fbf4}
-.kcard.pz-7d{border-left-color:#175cd3;background:#eff5ff}
-.kcard.pz-14d{border-left-color:#475467;background:#f8fafc}
 .kcard.done .task-edit-btn b{text-decoration:line-through;color:#95a2b5}
-.kmeta{display:flex;flex-direction:column;gap:2px;margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.35}
-.kmeta span{display:inline-flex;align-self:flex-start;background:rgba(255,255,255,.65);border:1px solid var(--line-2);border-radius:999px;padding:4px 10px;font-weight:600;color:var(--ink-2)}
-.kfoot{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.kmeta{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.35}
+.kfoot{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.kcard .prazo-pill{background:#eef2f7;color:#475467}
+.kcard .status-pill{background:#eef2f7;color:#52627a}
 .kacts{margin-left:auto;display:flex;align-items:center;gap:6px}
-.kempty{text-align:center;color:var(--muted);padding:20px 12px;font-size:12.5px;font-weight:600;border:1px dashed var(--line);border-radius:12px;background:rgba(255,255,255,.65)}
-@media(max-width:1350px){.kanban{grid-template-columns:repeat(3,1fr)}}
+.kempty{text-align:center;color:var(--muted);padding:20px 10px;font-size:12.5px;border:1px dashed var(--line);border-radius:10px;background:#fff}
 @media(max-width:1100px){.kanban{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.kanban{grid-template-columns:1fr}}
 
@@ -814,7 +790,7 @@ function renderBoard(){
  const q=(document.getElementById("taskSearch")?.value||"").toLowerCase();
  const sit=document.getElementById("taskFilter")?.value||"";
  const visiveis=data.tasks.filter(t=>!q||`${t.title} ${t.note||""} ${t.owner}`.toLowerCase().includes(q));
- const card=t=>{const st={"Pendente":"st-pendente","Em Execução":"st-execucao","Aguardando Peça":"st-aguardando","Vencido":"st-vencido","Concluída":"st-concluida"}[categoriaTarefa(t)];return `<article class="kcard ${st} ${t.status==="Concluída"?"done":""}" draggable="true" data-id="${t.id}"><button type="button" class="task-edit-btn" onclick="editTask(${t.id})" title="Editar tarefa" aria-label="Editar tarefa ${esc(t.title)}"><b>${esc(t.osId!=null?("OS-"+t.osId):t.title)}</b></button><div class="kmeta"><span>Data: ${t.date?esc(t.date.split("-").reverse().join("/")):"—"}</span></div><div class="kfoot"><span class="pill prazo-pill">${esc(t.due||"—")}</span><span class="pill ${({"Pendente":"open","Em Execução":"progress","Aguardando Peça":"waiting","Vencido":"prio-pill urgent","Concluída":"done"})[categoriaTarefa(t)]||"open"}">${esc(categoriaTarefa(t))}</span><span class="kacts"><button class="btn outline icon-btn ${t.status==="Concluída"?"":"ok"}" onclick="toggleTask(${t.id})" title="${t.status==="Concluída"?"Reabrir tarefa":"Concluir tarefa"}" aria-label="${t.status==="Concluída"?"Reabrir tarefa":"Concluir tarefa"}">${t.status==="Concluída"?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`}</button><button class="btn outline icon-btn danger" onclick="deleteTask(${t.id})" title="Excluir tarefa" aria-label="Excluir tarefa ${esc(t.title)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg></button></span></div></article>`};
+ const card=t=>{const st={"Pendente":"st-pendente","Em Execução":"st-execucao","Aguardando Peça":"st-aguardando","Vencido":"st-vencido","Concluída":"st-concluida"}[categoriaTarefa(t)];return `<article class="kcard ${st} ${t.status==="Concluída"?"done":""}" draggable="true" data-id="${t.id}"><button type="button" class="task-edit-btn" onclick="editTask(${t.id})" title="Editar tarefa" aria-label="Editar tarefa ${esc(t.title)}"><b>${esc(t.osId!=null?("OS-"+t.osId):t.title)}</b></button><div class="kmeta"><span>Data: ${t.date?esc(t.date.split("-").reverse().join("/")):"—"}</span></div><div class="kfoot"><span class="pill prazo-pill">${esc(t.due||"—")}</span><span class="pill status-pill">${esc(categoriaTarefa(t))}</span><span class="kacts"><button class="btn outline icon-btn ${t.status==="Concluída"?"":"ok"}" onclick="toggleTask(${t.id})" title="${t.status==="Concluída"?"Reabrir tarefa":"Concluir tarefa"}" aria-label="${t.status==="Concluída"?"Reabrir tarefa":"Concluir tarefa"}">${t.status==="Concluída"?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`}</button><button class="btn outline icon-btn danger" onclick="deleteTask(${t.id})" title="Excluir tarefa" aria-label="Excluir tarefa ${esc(t.title)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg></button></span></div></article>`};
  const cols=[["Pendente","A fazer"],["Em Execução","Em andamento"],["Aguardando Peça","Bloqueadas"],["Vencido","Prazo expirado"],["Concluída","Finalizadas"]].map(([nome,sub])=>[nome,visiveis.filter(t=>categoriaTarefa(t)===nome),sub]);
  board.innerHTML=cols.filter(([nome])=>!sit||sit===nome).map(([nome,itens,sub])=>`<section class="kcol" data-status="${nome}"><div class="kcol-head"><div><h3>${nome}</h3><small>${sub}</small></div><span class="kcount">${itens.length}</span></div><div class="kcards">${itens.map(card).join("")||'<div class="kempty">Nenhuma tarefa</div>'}</div></section>`).join("");
  board.querySelectorAll(".kcard").forEach(c=>{c.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",c.dataset.id);c.classList.add("dragging");});c.addEventListener("dragend",()=>c.classList.remove("dragging"));});

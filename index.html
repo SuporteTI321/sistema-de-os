@@ -153,6 +153,16 @@ h2{font-size:15px;margin:0;font-weight:700;letter-spacing:-.01em}
 #orders .panel,#employees .panel,#equipment .panel,#usuarios .panel{margin-left:0;margin-right:0}
 }
 .content:has(#orders.active),.content:has(#employees.active),.content:has(#equipment.active),.content:has(#usuarios.active){max-width:none}
+#dashboard .kpis,#dashboard .dash-grid,#dashboard .qbar,#reports .cards,#tasks .panel,#reports .panel,#configuracao .panel{margin-left:-20px;margin-right:-20px}
+#tasks .panel{padding-left:0;padding-right:0}
+#tasks .panel-head,#tasks .task-sum{padding-left:20px;padding-right:20px}
+.content:has(#dashboard.active),.content:has(#tasks.active),.content:has(#reports.active),.content:has(#configuracao.active){max-width:none}
+@media(max-width:680px){
+#dashboard .kpis,#dashboard .dash-grid,#dashboard .qbar,#reports .cards,#tasks .panel,#reports .panel,#configuracao .panel{margin-left:-8px;margin-right:-8px}
+}
+@media print{
+#dashboard .kpis,#dashboard .dash-grid,#dashboard .qbar,#reports .cards,#tasks .panel,#reports .panel,#configuracao .panel{margin-left:0;margin-right:0}
+}
 }
 
 /* ===== Cards ===== */

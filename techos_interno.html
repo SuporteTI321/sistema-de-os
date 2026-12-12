@@ -152,6 +152,8 @@ h2{font-size:15px;margin:0;font-weight:700;letter-spacing:-.01em}
 @media print{
 #orders .panel,#employees .panel,#equipment .panel,#usuarios .panel{margin-left:0;margin-right:0}
 }
+#orders .panel,#employees .panel,#equipment .panel,#usuarios .panel{border-left:0;border-right:0;border-radius:0;box-shadow:none}
+.content:has(#orders.active),.content:has(#employees.active),.content:has(#equipment.active),.content:has(#usuarios.active){max-width:none}
 
 /* ===== Cards ===== */
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}

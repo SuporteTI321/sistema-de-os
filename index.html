@@ -186,6 +186,16 @@ h2{font-size:15px;margin:0;font-weight:700;letter-spacing:-.01em}
   background:var(--accent-bg,var(--accent-bg,#fef3f2));color:var(--accent,var(--brand));
 }
 .metric .bubble svg{width:20px;height:20px}
+.rep-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;align-items:start;margin-bottom:16px}
+.rep-grid .panel{margin-bottom:0}
+.rep-side{display:flex;flex-direction:column;gap:16px}
+.rep-side .panel{margin-bottom:0}
+.rep-cond{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rep-cond-item{background:#f8fafd;border:1px solid var(--line-2);border-radius:12px;padding:16px;text-align:center}
+.rep-cond-item b{display:block;font-size:22px;line-height:1.1}
+.rep-cond-item span{display:block;margin-top:4px;font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
+@media(max-width:1100px){.rep-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.rep-cond{grid-template-columns:1fr}}
 
 .panel{padding:20px;margin-bottom:16px;border-radius:var(--radius)}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
@@ -690,8 +700,20 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
 
   <section class="view" id="reports">
     <div class="heading"><div><h1>Relatórios gerenciais</h1><p class="sub">Indicadores de atendimento e manutenção de TI.</p></div><button class="btn outline" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg>Imprimir relatório</button></div>
-    <div class="cards"><div class="metric m-info"><div><label>Total de solicitações</label><strong id="rTotal">24</strong></div><div class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></div></div><div class="metric m-ok"><div><label>Concluídas</label><strong id="rDone">12</strong></div><div class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="m8.3 12 2.6 2.6 4.8-5.2"/></svg></div></div><div class="metric m-warn"><div><label>Em aberto</label><strong id="rOpen">12</strong></div><div class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3.1 2"/></svg></div></div><div class="metric m-violet"><div><label>Equipamentos</label><strong id="rEquip">38</strong></div><div class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="18.4" height="12.4" rx="2"/><path d="M9 20.4h6M12 16.4v4"/></svg></div></div></div>
-    <div class="panel"><div class="panel-head"><h2>Distribuição por status</h2></div><div id="reportBars"></div><p class="muted" style="font-size:11px;margin-top:18px">Os indicadores do protótipo são demonstrativos e atualizam conforme os chamados cadastrados nesta sessão.</p></div>
+    <div class="kpis">
+      <div class="kpi kpi-info"><div class="kpi-top"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5H6.8A1.8 1.8 0 0 0 5 6.3v13.2a1.8 1.8 0 0 0 1.8 1.8h10.4a1.8 1.8 0 0 0 1.8-1.8V6.3a1.8 1.8 0 0 0-1.8-1.8H16"/><rect x="8" y="2.8" width="8" height="3.6" rx="1.2"/><path d="M9 12.5h6M9 16h4"/></svg></span><span class="kpi-lbl">Total de solicitações</span></div><strong id="rTotal">0</strong><div class="kpi-foot"><span id="repFootTotal">—</span></div></div>
+      <div class="kpi kpi-ok"><div class="kpi-top"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="m8.3 12 2.6 2.6 4.8-5.2"/></svg></span><span class="kpi-lbl">Concluídas</span></div><strong id="rDone">0</strong><div class="kpi-foot"><span id="repFootDone">—</span></div></div>
+      <div class="kpi kpi-warn"><div class="kpi-top"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3.1 2"/></svg></span><span class="kpi-lbl">Em aberto</span></div><strong id="rOpen">0</strong><div class="kpi-foot"><span id="repFootOpen">—</span></div></div>
+      <div class="kpi kpi-danger"><div class="kpi-top"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="18.4" height="12.4" rx="2"/><path d="M9 20.4h6M12 16.4v4"/></svg></span><span class="kpi-lbl">Equipamentos</span></div><strong id="rEquip">0</strong><div class="kpi-foot"><span id="repFootEquip">—</span></div></div>
+    </div>
+    <div class="rep-grid">
+      <div class="panel"><div class="panel-head"><h2>Distribuição por status</h2></div><div id="reportBars"></div><p class="muted" style="font-size:11px;margin-top:18px">Os indicadores são atualizados automaticamente conforme os chamados cadastrados.</p></div>
+      <div class="rep-side">
+        <div class="panel"><div class="panel-head"><h2>Conclusão</h2></div><div class="donut-wrap"><div class="donut" id="repDonut"><div class="donut-center"><b id="repDonutTotal">0</b><span>chamados</span></div></div><div class="legend" id="repLegend"></div></div></div>
+        <div class="panel"><div class="panel-head"><h2>Chamados por setor</h2></div><div id="repSectors"></div></div>
+      </div>
+    </div>
+    <div class="panel"><div class="panel-head"><h2>Equipamentos por condição</h2></div><div id="repEquipCond" class="rep-cond"></div></div>
   </section>
 
   <section class="view" id="usuarios">
@@ -808,6 +830,18 @@ function render(){
  const stops=vals.map(([,n,color])=>{const a=acc;acc+=total?(n/total)*100:0;return `${color} ${a.toFixed(2)}% ${acc.toFixed(2)}%`}).join(", ");
  document.getElementById("dashDonut").style.background=total?`conic-gradient(${stops})`:"#eef2f8";
  document.getElementById("dashLegend").innerHTML=vals.map(([name,n,color])=>`<div class="legend-row"><span class="dot" style="background:${color}"></span><span>${esc(name)}</span><b>${n} · ${share(n)}%</b></div>`).join("");
+ const repDonutEl=document.getElementById("repDonut");if(repDonutEl){repDonutEl.style.background=total?`conic-gradient(${stops})`:"#eef2f8";document.getElementById("repDonutTotal").textContent=total;document.getElementById("repLegend").innerHTML=vals.map(([name,n,color])=>`<div class="legend-row"><span class="dot" style="background:${color}"></span><span>${esc(name)}</span><b>${n} · ${share(n)}%</b></div>`).join("");}
+ const setTxtRep=(id,txt)=>{const el=document.getElementById(id);if(el)el.textContent=txt;};
+ setTxtRep("repFootTotal",`${total} ${total===1?"chamado registrado":"chamados registrados"}`);
+ setTxtRep("repFootDone",`${share(done)}% concluído`);
+ setTxtRep("repFootOpen",`${total-done} em aberto`);
+ setTxtRep("repFootEquip",`${data.equipment.length} ${data.equipment.length===1?"equipamento":"equipamentos"}`);
+ const contSetor={};req.forEach(r=>{const s=r.sector||"Não informado";contSetor[s]=(contSetor[s]||0)+1;});
+ const topSetores=Object.entries(contSetor).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const repSecEl=document.getElementById("repSectors");
+ if(repSecEl)repSecEl.innerHTML=topSetores.length?topSetores.map(([s,n])=>`<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;margin-bottom:7px;font-size:12.5px"><b>${esc(s)}</b><span class="muted">${n} · ${share(n)}%</span></div><div class="progressbar"><i style="width:${share(n)}%;background:linear-gradient(90deg,var(--brand),var(--brand-2))"></i></div></div>`).join(""):`<p class="muted" style="font-size:12px">Nenhum chamado por setor ainda.</p>`;
+ const repCondEl=document.getElementById("repEquipCond");
+ if(repCondEl)repCondEl.innerHTML=["Em uso","Em manutenção","Aguardando peça"].map(c=>`<div class="rep-cond-item"><b>${data.equipment.filter(e=>e.condition===c).length}</b><span>${esc(c)}</span></div>`).join("");
   renderUsuarios(); aplicarNivelAcesso(); salvarLocal(); reaplicarFiltros();
 }
 function go(id){if(id==="usuarios"&&nivelAtual()!=="Administrador"){toast("Apenas administradores acessam a tela de usuários.");return;}document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));document.getElementById("crumb").textContent=({dashboard:"Painel principal",tasks:"Tarefas diárias",orders:"Ordens de serviço",employees:"Colaboradores",equipment:"Equipamentos",reports:"Relatórios",usuarios:"Usuários",configuracao:"Configuração"})[id];}

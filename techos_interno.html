@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#242424">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23242424'/%3E%3Crect%20x='14'%20y='16'%20width='36'%20height='9'%20rx='3'%20fill='white'/%3E%3Crect%20x='28'%20y='16'%20width='8'%20height='30'%20rx='3'%20fill='white'/%3E%3Ccircle%20cx='48'%20cy='20'%20r='5'%20fill='%23FFD92E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -679,7 +680,90 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
   .qbar{grid-template-columns:1fr}
   .toast{left:16px;right:16px;bottom:16px}
 }
-@media(max-width:420px){.cards,.kpis{grid-template-columns:1fr}}
+@media(max-width:360px){.cards,.kpis{grid-template-columns:1fr}}
+
+/* ===== Adaptação móvel completa (≤680px) ===== */
+@media(max-width:680px){
+  /* Navegação superior: logo + itens roláveis + perfil fixo à direita */
+  aside{
+    gap:8px;padding:8px 10px;overflow:visible;
+    padding-top:max(8px,env(safe-area-inset-top));
+    padding-left:max(10px,env(safe-area-inset-left));
+    padding-right:max(10px,env(safe-area-inset-right));
+  }
+  .brand{display:flex;flex:none;padding:0}
+  .brand .logo{width:34px;height:34px;border-radius:10px}
+  .nav-groups{
+    flex:1;min-width:0;width:auto;gap:4px;margin:0;scroll-padding-inline:14px;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
+  }
+  .nav-groups::-webkit-scrollbar{display:none}
+  .nav{min-height:44px;padding:8px 10px;gap:7px;font-size:12px}
+  .btn:not(.icon-btn){padding-left:16px;padding-right:16px}
+  .nav .ico{width:18px}
+  .nav .ico svg{width:17px;height:17px}
+  aside .aside-profile{position:static;margin-left:0;padding:4px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);box-shadow:none;flex:none}
+  aside .aside-profile .avatar{width:30px;height:30px;font-size:11px}
+
+  /* Cabeçalho das telas: título e ações empilhados, botões largos */
+  header.app-header{padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
+  header.app-header .heading{flex-direction:column;align-items:stretch;gap:10px}
+  header.app-header .heading h1{font-size:19px}
+  header.app-header .heading .sub{font-size:12px}
+  header.app-header .heading .btn{width:100%}
+  header.app-header .heading-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;width:100%}
+  header.app-header .heading-actions .btn{width:100%}
+
+  /* Conteúdo e painéis */
+  .content{padding:16px 14px calc(32px + env(safe-area-inset-bottom))}
+  .panel{padding:14px}
+  .panel-head{gap:10px;margin-bottom:14px}
+  .panel-head .btn.sm{align-self:flex-start}
+  .toolbar{gap:8px}
+
+  /* Painel principal: KPIs em grade fluida */
+  #dashboard .dash-bar{padding:14px;gap:12px;border-radius:12px}
+  #dashboard .dash-bar-kpis{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;width:100%}
+  #dashboard .dash-bar-kpis>div{flex:1 1 84px;max-width:33%;min-width:0;text-align:center}
+  #dashboard .dash-bar-kpis b{font-size:18px}
+  #dashboard .dash-bar-kpis span{font-size:9px;letter-spacing:.5px}
+  #dashboard .dash-bar-kpis>div>span span{display:inline;font-size:inherit;letter-spacing:inherit;color:inherit;margin:0}
+  #dashboard .dash-bar-kpis small{font-size:9.5px;white-space:normal}
+  #dashboard .dash-fila .panel-head{flex-direction:row;align-items:flex-start}
+  #dashboard .dash-fila .panel-head .btn.sm{flex:none}
+
+  /* Kanban compacto */
+  .kanban{gap:10px}
+  .kcol{padding:9px;min-height:auto}
+  .kcard{padding:9px 10px}
+  .kcard .icon-btn{width:36px;height:36px;min-height:36px}
+  .task-sum{flex-wrap:wrap;gap:8px 10px}
+  .task-sum .task-bar{order:3;flex:1 1 100%;min-width:100%}
+
+  /* Tabelas: rolagem horizontal por toque */
+  .table-wrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .table-wrap::-webkit-scrollbar{height:6px}
+
+  /* Formulários: fonte 16px evita zoom automático no iOS; modais em tela cheia */
+  .field input,.field select,.field textarea,.control,.custom-select-btn{font-size:16px}
+  .form-actions{flex-wrap:wrap}
+  .form-actions .btn{flex:1 1 140px}
+  #modalBg{padding:0;place-items:stretch}
+  #modalBg .modal{width:100%;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border-radius:0;display:flex;flex-direction:column}
+  #modalBg .modal-head{flex:none;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top))}
+  #modalBg .form{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;padding:16px;padding-bottom:0;-webkit-overflow-scrolling:touch}
+  #modalBg .form-actions{position:sticky;bottom:0;margin-top:auto;background:#fff;padding:12px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line-2)}
+  #modalBg .form-actions .btn{flex:1}
+  .novo-modal{width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column}
+  .novo-modal .form{overflow:auto;min-height:0;-webkit-overflow-scrolling:touch}
+  .novo-modal .form-actions .btn{flex:1}
+
+  /* Toque e avisos */
+  button,.nav{touch-action:manipulation}
+  .toast{bottom:calc(16px + env(safe-area-inset-bottom))}
+}
 @media print{
   aside,.heading button,.toolbar,.action-col{display:none!important}
   .layout{display:block}
@@ -957,7 +1041,7 @@ function render(){
  if(repCondEl)repCondEl.innerHTML=["Em uso","Em manutenção","Aguardando peça"].map(c=>`<div class="rep-cond-item"><b>${data.equipment.filter(e=>e.condition===c).length}</b><span>${esc(c)}</span></div>`).join("");
   renderUsuarios(); aplicarNivelAcesso(); salvarLocal(); reaplicarFiltros();
 }
-function go(id){if(id==="usuarios"&&nivelAtual()!=="Administrador"){toast("Apenas administradores acessam a tela de usuários.");return;}document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));document.querySelectorAll(".page-head").forEach(h=>h.hidden=h.dataset.head!==id);document.getElementById("crumb").textContent=({dashboard:"Painel principal",tasks:"Tarefas diárias",orders:"Ordens de serviço",employees:"Colaboradores",equipment:"Equipamentos",reports:"Relatórios",usuarios:"Usuários",configuracao:"Configuração"})[id];}
+function go(id){if(id==="usuarios"&&nivelAtual()!=="Administrador"){toast("Apenas administradores acessam a tela de usuários.");return;}document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));document.querySelectorAll(".page-head").forEach(h=>h.hidden=h.dataset.head!==id);document.getElementById("crumb").textContent=({dashboard:"Painel principal",tasks:"Tarefas diárias",orders:"Ordens de serviço",employees:"Colaboradores",equipment:"Equipamentos",reports:"Relatórios",usuarios:"Usuários",configuracao:"Configuração"})[id];if(window.matchMedia("(max-width:680px)").matches){window.scrollTo({top:0,left:0,behavior:"auto"});const navAtivo=document.querySelector(".nav.active");if(navAtivo)navAtivo.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});}}
 document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>go(n.dataset.view)));
 function filterTable(inputId,selectId,bodyId){const q=(document.getElementById(inputId)?.value||"").toLowerCase(),s=document.getElementById(selectId)?.value||"";document.querySelectorAll(`#${bodyId} tr`).forEach(tr=>{const text=tr.innerText.toLowerCase();tr.style.display=text.includes(q)&&(!s||text.includes(s.toLowerCase()))?"":"none";});}
 function reaplicarFiltros(){filterTable("orderSearch","orderFilter","orderBody");filterTable("employeeSearch",null,"employeeBody");filterTable("equipmentSearch",null,"equipmentBody");}

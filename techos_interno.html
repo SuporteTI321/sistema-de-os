@@ -161,15 +161,15 @@ h1,h2{color:#242424}
 #orders .panel,#employees .panel,#equipment .panel,#usuarios .panel{margin-left:0;margin-right:0}
 }
 .content:has(#orders.active),.content:has(#employees.active),.content:has(#equipment.active),.content:has(#usuarios.active){max-width:none}
-#dashboard .kpis,#dashboard .dash-grid,#dashboard .qbar,#reports .cards,#reports .kpis,#tasks .panel,#reports .panel,#configuracao .panel{margin-left:-20px;margin-right:-20px}
+#dashboard .dash-hero,#dashboard .dash-stats,#dashboard .dash-main,#dashboard .qbar,#reports .cards,#reports .kpis,#tasks .panel,#reports .panel,#configuracao .panel{margin-left:-20px;margin-right:-20px}
 #tasks .panel{padding-left:0;padding-right:0}
 #tasks .panel-head,#tasks .task-sum{padding-left:20px;padding-right:20px}
 .content:has(#dashboard.active),.content:has(#tasks.active),.content:has(#reports.active),.content:has(#configuracao.active){max-width:none}
 @media(max-width:680px){
-#dashboard .kpis,#dashboard .dash-grid,#dashboard .qbar,#reports .cards,#reports .kpis,#tasks .panel,#reports .panel,#configuracao .panel{margin-left:-8px;margin-right:-8px}
+#dashboard .dash-hero,#dashboard .dash-stats,#dashboard .dash-main,#dashboard .qbar,#reports .cards,#reports .kpis,#tasks .panel,#reports .panel,#configuracao .panel{margin-left:-8px;margin-right:-8px}
 }
 @media print{
-#dashboard .kpis,#dashboard .dash-grid,#dashboard .qbar,#reports .cards,#reports .kpis,#tasks .panel,#reports .panel,#configuracao .panel{margin-left:0;margin-right:0}
+#dashboard .dash-hero,#dashboard .dash-stats,#dashboard .dash-main,#dashboard .qbar,#reports .cards,#reports .kpis,#tasks .panel,#reports .panel,#configuracao .panel{margin-left:0;margin-right:0}
 }
 }
 
@@ -354,6 +354,111 @@ tbody tr:hover{background:#f7faff}
 .qbar .qico svg{width:17px;height:17px}
 .qbar b{display:block;font-size:12.5px}
 .qbar small{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+
+/* ===== Painel principal (novo modelo) ===== */
+#dashboard .dash-hero{
+  position:relative;overflow:hidden;margin-bottom:16px;border-radius:20px;padding:26px 28px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;color:#fff;
+  background:radial-gradient(520px 260px at 88% -30%,rgba(255,217,46,.20),transparent 65%),linear-gradient(135deg,#242424 0%,#121215 100%);
+  box-shadow:var(--shadow);
+}
+#dashboard .dash-hero::after{content:"";position:absolute;right:-70px;bottom:-130px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,.10)}
+#dashboard .dash-hero-main,#dashboard .dash-hero-side{position:relative;z-index:1}
+#dashboard .dash-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#FFD92E;border:1px solid rgba(255,217,46,.35);border-radius:999px;padding:6px 12px}
+#dashboard .dash-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#FFD92E}
+#dashboard .dash-hero h1{color:#fff;font-size:30px;margin:14px 0 6px}
+#dashboard .dash-hero p{margin:0;color:#C9C9D1;font-size:13.5px;max-width:540px}
+#dashboard .dash-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#dashboard .dash-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.35);color:#fff}
+#dashboard .dash-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+#dashboard .dash-yellow{background:#FFD92E;color:#121215;box-shadow:0 10px 22px -12px rgba(255,217,46,.7)}
+#dashboard .dash-yellow:hover{background:#FFE25E}
+body.somente-leitura #dashboard .dash-yellow{display:none}
+#dashboard .dash-hero-side{display:grid;grid-template-columns:repeat(3,minmax(124px,1fr));gap:12px}
+#dashboard .dash-hero-side>div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;min-width:124px}
+#dashboard .dash-hero-side small{display:block;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#B9B9C0}
+#dashboard .dash-hero-side b{display:block;font-size:24px;line-height:1.1;margin:5px 0 3px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#dashboard .dash-hero-side span{display:block;font-size:11px;color:#B9B9C0}
+
+#dashboard .dash-stats{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:16px}
+#dashboard .dash-stat{position:relative;background:transparent;border:0;padding:20px;text-align:left;font:inherit;color:var(--text);transition:background .15s}
+#dashboard .dash-stat::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--tone)}
+#dashboard .dash-stat+.dash-stat{border-left:1px solid var(--line-2)}
+#dashboard .dash-stat:hover{background:#FAFAFB}
+#dashboard .tone-info{--tone:#242424;--tone-bg:#F0F0F2}
+#dashboard .tone-warn{--tone:#b97612;--tone-bg:#fdf3e2}
+#dashboard .tone-danger{--tone:#d14444;--tone-bg:#fdecec}
+#dashboard .tone-ok{--tone:#0e9f6e;--tone-bg:#e6f7f0}
+#dashboard .dash-stat-top{display:flex;align-items:center;gap:9px}
+#dashboard .dash-ico{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;background:var(--tone-bg);color:var(--tone)}
+#dashboard .dash-ico svg{width:16px;height:16px}
+#dashboard .dash-lbl{font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}
+#dashboard .dash-stat strong{display:block;font-size:30px;letter-spacing:-.045em;line-height:1;margin:12px 0 10px;font-variant-numeric:tabular-nums}
+#dashboard .dash-foot{display:flex;align-items:center;gap:9px}
+#dashboard .dash-foot>span:first-child{font-size:11px;color:var(--muted);white-space:nowrap}
+#dashboard .dash-bar{height:5px;border-radius:99px;background:#ECECF0;flex:1;overflow:hidden;min-width:34px}
+#dashboard .dash-bar i{display:block;height:100%;border-radius:99px;background:var(--tone);transition:width .3s}
+
+#dashboard .dash-main{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:16px;align-items:start;margin-bottom:16px}
+#dashboard .dash-main>.panel{margin-bottom:0}
+#dashboard .dash-side{display:grid;gap:16px}
+#dashboard .dash-side>.panel{margin-bottom:0}
+#dashboard .dash-count{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#242424;color:#fff;display:inline-grid;place-items:center;font-size:11px;font-weight:800}
+#dashboard .dash-count:empty{display:none}
+#dashboard .feed{margin:0}
+#dashboard .feed-item{padding:12px 10px}
+#dashboard .feed-item+.feed-item{border-top:1px solid var(--line-2)}
+#dashboard .fava.open{background:#fdecec;color:#b42318}
+#dashboard .fava.progress{background:#fdf3e2;color:#a8690c}
+#dashboard .fava.waiting{background:#fdecec;color:#c73a3a}
+#dashboard .fava.done{background:#e6f7f0;color:#0b8a5f}
+#dashboard .dash-empty{border:1px dashed var(--line);border-radius:12px;padding:24px 16px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+#dashboard .dash-status-wrap{display:flex;align-items:center;gap:20px}
+#dashboard .donut{width:136px;height:136px}
+#dashboard .donut::before{inset:18px}
+#dashboard .legend{flex:1}
+#dashboard .att-item{display:flex;align-items:flex-start;gap:11px;width:100%;padding:10px 8px;border:0;border-radius:11px;background:transparent;color:var(--text);text-align:left;font:inherit;transition:background .15s}
+#dashboard .att-item:hover{background:#f7faff}
+#dashboard .att-item+.att-item{border-top:1px solid var(--line-2)}
+#dashboard .att-dot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px}
+#dashboard .att-dot.is-vencido{background:#d92d20}
+#dashboard .att-dot.is-pausa{background:#dc8a03}
+#dashboard .att-main{flex:1;min-width:0}
+#dashboard .att-main b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dashboard .att-main span{display:block;font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dashboard .att-badge{flex:none;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;border-radius:999px;padding:4px 8px}
+#dashboard .att-badge.is-vencido{background:#fdecec;color:#b42318}
+#dashboard .att-badge.is-pausa{background:#fdf3e2;color:#a8690c}
+#dashboard .dash-att-empty{margin:2px 4px;font-size:12.5px;color:var(--muted)}
+#dashboard .qbar button{border-radius:14px;padding:16px}
+#dashboard .qbar .qico{background:#F0F0F2;color:var(--brand)}
+@media(max-width:1279px){
+  #dashboard .dash-main{grid-template-columns:minmax(0,1fr)}
+  #dashboard .dash-side{grid-template-columns:1fr 1fr}
+}
+@media(max-width:1050px){
+  #dashboard .dash-hero{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  #dashboard .dash-hero{padding:20px;border-radius:16px}
+  #dashboard .dash-hero h1{font-size:24px}
+  #dashboard .dash-hero-side{grid-template-columns:1fr}
+  #dashboard .dash-stats{grid-template-columns:repeat(2,1fr)}
+  #dashboard .dash-stat{padding:16px}
+  #dashboard .dash-stat:nth-child(3){border-left:0}
+  #dashboard .dash-stat:nth-child(n+3){border-top:1px solid var(--line-2)}
+  #dashboard .dash-stat strong{font-size:25px;margin:10px 0 8px}
+  #dashboard .dash-side{grid-template-columns:1fr}
+  #dashboard .dash-status-wrap{gap:14px}
+}
+@media(max-width:420px){
+  #dashboard .dash-stats{grid-template-columns:1fr}
+  #dashboard .dash-stat+.dash-stat{border-left:0}
+  #dashboard .dash-stat:nth-child(n+2){border-top:1px solid var(--line-2)}
+}
+@media print{
+  #dashboard .dash-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 
 /* ===== Status ===== */
 .pill{
@@ -631,54 +736,69 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
 <header><div class="crumb">TechOS / <b id="crumb">Painel principal</b></div><div class="profile"><div class="avatar" id="perfilAvatar">TI</div><div><b id="perfilNome">Administrador de TI</b><small id="perfilNivel">Departamento de Tecnologia</small></div></div></header>
 <div class="content">
   <section class="view active" id="dashboard">
-    <div class="heading">
-      <div>
+    <div class="dash-hero">
+      <div class="dash-hero-main">
+        <span class="dash-eyebrow">Operação de TI</span>
         <h1>Painel principal</h1>
-        <p class="sub">Acompanhamento das solicitações e manutenções internas de TI.</p>
+        <p>Acompanhamento das solicitações e manutenções internas de TI.</p>
+        <div class="dash-hero-actions">
+          <button class="btn dash-ghost" onclick="go('orders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Ver fila de OS</button>
+          <button class="btn dash-yellow" onclick="openModal('request')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Abrir solicitação</button>
+        </div>
       </div>
-      <div class="heading-actions">
-        <button class="btn outline" onclick="go('orders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Ver fila</button>
-        <button class="btn primary" onclick="openModal('request')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Abrir solicitação</button>
-      </div>
-    </div>
-
-    <div class="kpis">
-      <div class="kpi kpi-info">
-        <div class="kpi-top"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5H6.8A1.8 1.8 0 0 0 5 6.3v13.2a1.8 1.8 0 0 0 1.8 1.8h10.4a1.8 1.8 0 0 0 1.8-1.8V6.3a1.8 1.8 0 0 0-1.8-1.8H16"/><rect x="8" y="2.8" width="8" height="3.6" rx="1.2"/><path d="M9 12.5h6M9 16h4"/></svg></span><span class="kpi-lbl">Chamados registrados</span></div>
-        <strong id="mTotal">24</strong>
-        <div class="kpi-foot"><span id="fTotal">—</span><span class="kpi-bar"><i id="bTotal" style="width:100%"></i></span></div>
-      </div>
-      <div class="kpi kpi-danger">
-        <div class="kpi-top"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3.1 2"/></svg></span><span class="kpi-lbl">Aguardando</span></div>
-        <strong id="mWaiting">04</strong>
-        <div class="kpi-foot"><span id="fWaiting">—</span><span class="kpi-bar"><i id="bWaiting" style="width:0"></i></span></div>
-      </div>
-      <div class="kpi kpi-warn">
-        <div class="kpi-top"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3.6l2.2-6.4 4.4 13 2.3-6.6H21"/></svg></span><span class="kpi-lbl">Em atendimento</span></div>
-        <strong id="mProgress">08</strong>
-        <div class="kpi-foot"><span id="fProgress">—</span><span class="kpi-bar"><i id="bProgress" style="width:0"></i></span></div>
-      </div>
-      <div class="kpi kpi-ok">
-        <div class="kpi-top"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="m8.3 12 2.6 2.6 4.8-5.2"/></svg></span><span class="kpi-lbl">Concluídos</span></div>
-        <strong id="mDone">12</strong>
-        <div class="kpi-foot"><span id="fDone">—</span><span class="kpi-bar"><i id="bDone" style="width:0"></i></span></div>
+      <div class="dash-hero-side">
+        <div><small>Taxa de conclusão</small><b id="dashRate">0%</b><span id="dashRateFoot">—</span></div>
+        <div><small>Em aberto</small><b id="dashOpen">0</b><span id="dashOpenFoot">—</span></div>
+        <div><small>Tarefas do dia</small><b id="dashTasks">0%</b><span id="dashTasksFoot">—</span></div>
       </div>
     </div>
 
-    <div class="dash-grid">
+    <div class="dash-stats">
+      <button type="button" class="dash-stat tone-info" onclick="go('orders')" title="Ver ordens de serviço">
+        <span class="dash-stat-top"><span class="dash-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5H6.8A1.8 1.8 0 0 0 5 6.3v13.2a1.8 1.8 0 0 0 1.8 1.8h10.4a1.8 1.8 0 0 0 1.8-1.8V6.3a1.8 1.8 0 0 0-1.8-1.8H16"/><rect x="8" y="2.8" width="8" height="3.6" rx="1.2"/><path d="M9 12.5h6M9 16h4"/></svg></span><span class="dash-lbl">Chamados registrados</span></span>
+        <strong id="mTotal">0</strong>
+        <span class="dash-foot"><span id="fTotal">—</span><span class="dash-bar"><i id="bTotal" style="width:100%"></i></span></span>
+      </button>
+      <button type="button" class="dash-stat tone-danger" onclick="go('orders')" title="Ver ordens de serviço">
+        <span class="dash-stat-top"><span class="dash-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3.1 2"/></svg></span><span class="dash-lbl">Aguardando</span></span>
+        <strong id="mWaiting">0</strong>
+        <span class="dash-foot"><span id="fWaiting">—</span><span class="dash-bar"><i id="bWaiting" style="width:0"></i></span></span>
+      </button>
+      <button type="button" class="dash-stat tone-warn" onclick="go('orders')" title="Ver ordens de serviço">
+        <span class="dash-stat-top"><span class="dash-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3.6l2.2-6.4 4.4 13 2.3-6.6H21"/></svg></span><span class="dash-lbl">Em atendimento</span></span>
+        <strong id="mProgress">0</strong>
+        <span class="dash-foot"><span id="fProgress">—</span><span class="dash-bar"><i id="bProgress" style="width:0"></i></span></span>
+      </button>
+      <button type="button" class="dash-stat tone-ok" onclick="go('orders')" title="Ver ordens de serviço">
+        <span class="dash-stat-top"><span class="dash-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="m8.3 12 2.6 2.6 4.8-5.2"/></svg></span><span class="dash-lbl">Concluídos</span></span>
+        <strong id="mDone">0</strong>
+        <span class="dash-foot"><span id="fDone">—</span><span class="dash-bar"><i id="bDone" style="width:0"></i></span></span>
+      </button>
+    </div>
+
+    <div class="dash-main">
       <div class="panel">
         <div class="panel-head">
-          <div><h2>Chamados recentes</h2><p class="panel-sub">Últimos chamados registrados pelos colaboradores</p></div>
+          <div><h2>Chamados recentes</h2><p class="panel-sub">Primeiros chamados da fila, em ordem crescente</p></div>
           <button class="btn outline sm" onclick="go('orders')">Ver todas</button>
         </div>
         <div class="feed" id="recentBody"></div>
         <div class="feed-foot"><span id="feedFoot">—</span><button class="linkbtn" onclick="go('orders')">Abrir fila completa →</button></div>
       </div>
-      <div class="panel">
-        <div class="panel-head"><h2>Status dos chamados</h2></div>
-        <div class="donut-wrap">
-          <div class="donut" id="dashDonut"><div class="donut-center"><b id="donutTotal">0</b><span>chamados</span></div></div>
-          <div class="legend" id="dashLegend"></div>
+      <div class="dash-side">
+        <div class="panel">
+          <div class="panel-head"><h2>Status dos chamados</h2></div>
+          <div class="dash-status-wrap">
+            <div class="donut" id="dashDonut"><div class="donut-center"><b id="donutTotal">0</b><span>chamados</span></div></div>
+            <div class="legend" id="dashLegend"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Precisa de atenção</h2><p class="panel-sub">Chamados vencidos ou aguardando peça</p></div>
+            <span class="dash-count" id="dashAttCount"></span>
+          </div>
+          <div id="dashAttention"></div>
         </div>
       </div>
     </div>
@@ -818,7 +938,7 @@ const initials=n=>String(n||"").trim().split(/\s+/).slice(0,2).map(p=>p[0]).join
 function pill(s){return `<span class="pill ${statusClass(s)}">${esc(s)}</span>`}
 function render(){
  const req=data.requests;
- document.getElementById("recentBody").innerHTML=[...req].sort((a,b)=>a.id-b.id).slice(0,4).map(r=>`<button class="feed-item" onclick="go('orders')" title="Abrir ordens de serviço"><span class="fava">${esc(initials(r.person))}</span><span class="fmain"><b>${esc(r.ref||r.subject||"Chamado sem referência")}</b><span>#CH-${r.id} · ${esc(r.person)} · ${esc(r.sector)}</span></span>${pill(r.status)}<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>`).join("");
+ document.getElementById("recentBody").innerHTML=req.length?[...req].sort((a,b)=>a.id-b.id).slice(0,4).map(r=>`<button class="feed-item" onclick="go('orders')" title="Abrir ordens de serviço"><span class="fava ${statusClass(r.status)}">${esc(initials(r.person))}</span><span class="fmain"><b>${esc(r.ref||r.subject||"Chamado sem referência")}</b><span>OS-${r.id} · ${esc(r.person)} · ${esc(r.sector)}${r.due?` · prazo ${esc(r.due)}`:""}</span></span>${pill(r.status)}<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>`).join(""):`<div class="dash-empty">Nenhum chamado registrado ainda.<br><button type="button" class="linkbtn" onclick="openModal('request')">Abrir o primeiro chamado</button></div>`;
  document.getElementById("orderBody").innerHTML=[...req].sort((a,b)=>a.id-b.id).map(r=>`<tr class="${orderRowClass(r)}"><td class="ticket">OS-${r.id}</td><td class="ref-cell" title="${esc(r.ref||r.subject||"")}">${esc(r.ref||r.subject||"—")}</td><td><b>${esc(r.person)}</b></td><td>${esc(r.sector)}</td><td>${esc(r.equipment)}</td><td>${esc(String(r.asset||"").replace(/-/g,""))}</td><td>${esc(numeroSerieDaOS(r)||"—")}</td><td>${r.date?esc(r.date.split("-").reverse().join("/")):"—"}</td><td>${r.due?`<span class="pill prazo-pill ${prazoClass(r.due)}">${esc(r.due)}</span>`:"—"}${r.status==="Aguardando peça"?'<span class="subline">pausado</span>':""}</td><td>${esc(r.tech)}</td><td>${pill(r.status)}</td><td class="action-col"><div class="icon-actions"><button class="btn outline icon-btn" onclick="editRequest(${r.id})" title="Editar ordem de serviço" aria-label="Editar ordem de serviço"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button><button class="btn outline icon-btn" onclick="advance(${r.id})" title="Atualizar status" aria-label="Atualizar status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button><button class="btn outline icon-btn danger" onclick="removeOrder(${r.id})" title="Excluir ordem de serviço" aria-label="Excluir ordem de serviço"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg></button></div></td></tr>`).join("");
  document.getElementById("employeeBody").innerHTML=data.employees.map((e,i)=>`<tr><td>${esc(e.loja)}</td><td>${esc(e.sector)}</td><td><b>${esc(e.name)}</b></td><td>${data.requests.filter(r=>r.person===e.name).length}</td><td class="action-col"><div class="icon-actions"><button class="btn outline icon-btn" onclick="editEmployee(${i})" title="Editar colaborador" aria-label="Editar colaborador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button><button class="btn outline icon-btn danger" onclick="deleteEmployee(${i})" title="Excluir colaborador" aria-label="Excluir colaborador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg></button></div></td></tr>`).join("");
  document.getElementById("equipmentBody").innerHTML=data.equipment.map((e,i)=>`<tr><td class="ticket">${esc(String(e.asset||"").replace(/-/g,""))}</td><td>${esc(e.serial||"—")}</td><td>${esc(e.type)}</td><td>${esc(e.model)}</td><td>${esc(e.sector)}</td><td>${esc(e.owner||"—")}</td><td>${esc(e.condition)}</td><td class="action-col"><div class="icon-actions"><button class="btn outline icon-btn" onclick="editEquipment(${i})" title="Editar equipamento" aria-label="Editar equipamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button><button class="btn outline icon-btn" onclick="advanceEquipment(${i})" title="Atualizar condição" aria-label="Atualizar condição"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button><button class="btn outline icon-btn danger" onclick="deleteEquipment(${i})" title="Excluir equipamento" aria-label="Excluir equipamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg></button></div></td></tr>`).join("");
@@ -847,6 +967,17 @@ function render(){
  const stops=vals.map(([,n,color])=>{const a=acc;acc+=total?(n/total)*100:0;return `${color} ${a.toFixed(2)}% ${acc.toFixed(2)}%`}).join(", ");
  document.getElementById("dashDonut").style.background=total?`conic-gradient(${stops})`:"#eef2f8";
  document.getElementById("dashLegend").innerHTML=vals.map(([name,n,color])=>`<div class="legend-row"><span class="dot" style="background:${color}"></span><span>${esc(name)}</span><b>${n} · ${share(n)}%</b></div>`).join("");
+ const __openCount=total-done;
+ document.getElementById("dashRate").textContent=share(done)+"%";
+ document.getElementById("dashRateFoot").textContent=`${done} de ${total} ${total===1?"chamado concluído":"chamados concluídos"}`;
+ document.getElementById("dashOpen").textContent=__openCount;
+ document.getElementById("dashOpenFoot").textContent=`${open} aberta${open===1?"":"s"} · ${progress} em atendimento`;
+ document.getElementById("dashTasks").textContent=tPct+"%";
+ document.getElementById("dashTasksFoot").textContent=`${tDone} de ${tTot} tarefas concluídas`;
+ const __agora=new Date();
+ const __atencao=req.filter(r=>r.status!=="Concluída"&&(r.status==="Aguardando peça"||(limitePrazo(r)&&limitePrazo(r)<__agora))).sort((a,b)=>{const la=limitePrazo(a),lb=limitePrazo(b);return (la?la.getTime():Infinity)-(lb?lb.getTime():Infinity);}).slice(0,4);
+ document.getElementById("dashAttCount").textContent=__atencao.length?String(__atencao.length):"";
+ document.getElementById("dashAttention").innerHTML=__atencao.length?__atencao.map(r=>{const venc=r.status!=="Aguardando peça";return `<button type="button" class="att-item" onclick="go('orders')" title="Abrir ordens de serviço"><span class="att-dot ${venc?"is-vencido":"is-pausa"}"></span><span class="att-main"><b>${esc(r.ref||r.subject||"Chamado sem referência")}</b><span>OS-${r.id} · ${esc(r.person)}${r.due?` · prazo ${esc(r.due)}`:""}</span></span><span class="att-badge ${venc?"is-vencido":"is-pausa"}">${venc?"Vencido":"Aguardando peça"}</span></button>`;}).join(""):`<p class="dash-att-empty">Nada exige atenção no momento.</p>`;
  const repDonutEl=document.getElementById("repDonut");if(repDonutEl){repDonutEl.style.background=total?`conic-gradient(${stops})`:"#eef2f8";document.getElementById("repDonutTotal").textContent=total;document.getElementById("repLegend").innerHTML=vals.map(([name,n,color])=>`<div class="legend-row"><span class="dot" style="background:${color}"></span><span>${esc(name)}</span><b>${n} · ${share(n)}%</b></div>`).join("");}
  const setTxtRep=(id,txt)=>{const el=document.getElementById(id);if(el)el.textContent=txt;};
  setTxtRep("repFootTotal",`${total} ${total===1?"chamado registrado":"chamados registrados"}`);

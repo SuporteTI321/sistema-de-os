@@ -96,6 +96,17 @@ header{
 }
 .profile b{font-size:13px}
 .profile small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+/* Perfil no rodapé do menu lateral */
+aside .aside-profile{margin-top:auto;width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:none;color:#fff}
+aside .aside-profile .avatar{background:#FFD92E;color:#121215;box-shadow:0 4px 12px -4px rgba(255,217,46,.55)}
+aside .aside-profile small{color:#B9B9C0}
+@media(max-width:1050px){
+  aside .aside-profile{width:auto;padding:4px}
+  aside .aside-profile>div:last-child{display:none}
+}
+@media(max-width:680px){
+  aside .aside-profile{margin-left:auto;flex:none}
+}
 
 .content{padding:24px 32px 40px;max-width:1500px;margin:auto}
 .heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
@@ -696,9 +707,10 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
       </nav>
     </div>
   </div>
+  <div class="profile aside-profile"><div class="avatar" id="perfilAvatar">TI</div><div><b id="perfilNome">Administrador de TI</b><small id="perfilNivel">Departamento de Tecnologia</small></div></div>
 </aside>
 <main>
-<header><div class="crumb">TechOS / <b id="crumb">Painel principal</b></div><div class="profile"><div class="avatar" id="perfilAvatar">TI</div><div><b id="perfilNome">Administrador de TI</b><small id="perfilNivel">Departamento de Tecnologia</small></div></div></header>
+<header><div class="crumb">TechOS / <b id="crumb">Painel principal</b></div></header>
 <div class="content">
   <section class="view active" id="dashboard">
     <div class="dash-bar">

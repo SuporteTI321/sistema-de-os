@@ -622,7 +622,7 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
 
 /* ===== Toast ===== */
 .toast{
-  position:fixed;right:22px;bottom:22px;z-index:20;color:#fff;font-weight:600;
+  position:fixed;right:22px;bottom:22px;z-index:100;color:#fff;font-weight:600;
   padding:13px 18px;border-radius:11px;
   background:#0f1b2d;border-left:3px solid #35d07f;
   box-shadow:0 18px 40px -16px rgba(0,0,0,.65);
@@ -778,6 +778,7 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
   /* Toque e avisos */
   button,.nav{touch-action:manipulation}
   .toast{bottom:calc(16px + env(safe-area-inset-bottom))}
+  #loginBg.show ~ .toast{top:max(12px,env(safe-area-inset-top));bottom:auto}
 }
 @media print{
   aside,.heading button,.toolbar,.action-col{display:none!important}

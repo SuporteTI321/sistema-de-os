@@ -787,6 +787,7 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
   .toast{bottom:calc(16px + env(safe-area-inset-bottom))}
   #loginBg.show ~ .toast{top:max(12px,env(safe-area-inset-top));bottom:auto;font-size:12.5px;line-height:1.35;padding:10px 12px}
 }
+@media(max-width:380px){header.app-header .heading-actions{grid-template-columns:1fr}}
 @media print{
   aside,.heading button,.toolbar,.action-col{display:none!important}
   .layout{display:block}
@@ -1102,7 +1103,7 @@ function render(){
  if(repCondEl)repCondEl.innerHTML=["Em uso","Em manutenção","Aguardando peça"].map(c=>`<div class="rep-cond-item"><b>${data.equipment.filter(e=>e.condition===c).length}</b><span>${esc(c)}</span></div>`).join("");
   renderUsuarios(); aplicarNivelAcesso(); salvarLocal(); reaplicarFiltros();
 }
-function go(id){if(id==="usuarios"&&nivelAtual()!=="Administrador"){toast("Apenas administradores acessam a tela de usuários.");return;}document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));document.querySelectorAll(".page-head").forEach(h=>h.hidden=h.dataset.head!==id);document.getElementById("crumb").textContent=({dashboard:"Painel principal",tasks:"Tarefas diárias",orders:"Ordens de serviço",employees:"Colaboradores",equipment:"Equipamentos",reports:"Relatórios",usuarios:"Usuários",configuracao:"Configuração"})[id];if(window.matchMedia("(max-width:680px)").matches){window.scrollTo({top:0,left:0,behavior:"auto"});const navAtivo=document.querySelector(".nav.active");if(navAtivo)navAtivo.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});}}
+function go(id){if(id==="usuarios"&&nivelAtual()!=="Administrador"){toast("Apenas administradores acessam a tela de usuários.");return;}document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));document.querySelectorAll(".page-head").forEach(h=>h.hidden=h.dataset.head!==id);document.getElementById("crumb").textContent=({dashboard:"Painel principal",tasks:"Tarefas diárias",orders:"Ordens de serviço",employees:"Colaboradores",equipment:"Equipamentos",reports:"Relatórios",usuarios:"Usuários",configuracao:"Configuração"})[id];if(window.matchMedia("(max-width:680px)").matches){window.scrollTo({top:0,left:0,behavior:"auto"});const navAtivo=document.querySelector(".nav.active");if(navAtivo)navAtivo.scrollIntoView({block:"nearest",inline:"start",behavior:"smooth"});}}
 document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>go(n.dataset.view)));
 function filterTable(inputId,selectId,bodyId){const q=(document.getElementById(inputId)?.value||"").toLowerCase(),s=document.getElementById(selectId)?.value||"";document.querySelectorAll(`#${bodyId} tr`).forEach(tr=>{const text=tr.innerText.toLowerCase();tr.style.display=text.includes(q)&&(!s||text.includes(s.toLowerCase()))?"":"none";});}
 function reaplicarFiltros(){filterTable("orderSearch","orderFilter","orderBody");filterTable("employeeSearch",null,"employeeBody");filterTable("equipmentSearch",null,"equipmentBody");}

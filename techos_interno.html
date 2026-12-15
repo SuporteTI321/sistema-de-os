@@ -221,6 +221,8 @@ h1,h2{color:#242424}
 }
 .metric .bubble svg{width:20px;height:20px}
 .rep-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;align-items:stretch;margin-bottom:16px}
+#reports .rep-grid{margin-left:-20px;margin-right:-20px}
+#reports .rep-grid .panel,#reports .rep-side .panel{margin-left:0;margin-right:0}
 .rep-grid .panel{margin-bottom:0}
 .rep-side{display:flex;flex-direction:column;gap:16px}
 .rep-side .panel{margin-bottom:0}
@@ -236,6 +238,8 @@ h1,h2{color:#242424}
 .rep-bar{margin:0}
 @media(max-width:1100px){.rep-grid{grid-template-columns:1fr}}
 @media(max-width:680px){.rep-cond{grid-template-columns:1fr}}
+@media(max-width:680px){#reports .rep-grid{margin-left:-8px;margin-right:-8px}}
+@media print{#reports .rep-grid{margin-left:0;margin-right:0}}
 
 .panel{padding:20px;margin-bottom:16px;border-radius:var(--radius)}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}

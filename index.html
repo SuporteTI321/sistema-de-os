@@ -1270,7 +1270,10 @@ const equipmentOptions={
  status:["Aberta","Em atendimento","Aguardando peça","Concluída"],
   marca:[],
   modelo:[],
-  codigo:[]
+  codigo:[],
+  produtoMarca:[],
+  produtoModelo:[],
+  produtoCodigo:[]
 };
 try{const __salvoOp=JSON.parse(localStorage.getItem(CHAVE_TECHOS_LOCAL));if(__salvoOp&&__salvoOp.version===1&&__salvoOp.equipmentOptions){Object.keys(equipmentOptions).forEach(k=>{if(Array.isArray(__salvoOp.equipmentOptions[k]))equipmentOptions[k]=__salvoOp.equipmentOptions[k];});}}catch(e){}
 function migrarTiposManutencao(){const l=equipmentOptions.tipoManutencao;if(Array.isArray(l)&&l.length===3&&["Preventiva","Corretiva","Preditiva"].every(o=>l.includes(o)))equipmentOptions.tipoManutencao=["Preventiva","Corretiva","Preditiva","Instalação","Inspeção","Troca de peças"];}

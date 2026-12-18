@@ -934,6 +934,14 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
 
   <section class="view" id="orders">
     <div class="panel"><div class="panel-head"><h2>Controle de OS</h2><div class="toolbar"><input class="control search" id="orderSearch" placeholder="Buscar OS, patrimônio ou técnico..."><select class="control" id="orderFilter"><option value="">Todos os status</option><option>Aberta</option><option>Em atendimento</option><option>Aguardando peça</option><option>Concluída</option></select></div></div><div class="table-wrap"><table><thead><tr><th>OS</th><th>REFERENTE</th><th>COLABORADOR</th><th>SETOR / LOJA</th><th>EQUIPAMENTO</th><th>Nº SÉRIE</th><th>INÍCIO</th><th>PRAZO</th><th>TÉCNICO</th><th>STATUS</th><th class="action-col">AÇÃO</th></tr></thead><tbody id="orderBody"></tbody></table></div></div>
+<div class="table-footer" style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line-2);margin-top:8px;font-size:12px;color:var(--muted)">
+  <span id="orderPaginationInfo"></span>
+  <div class="pagination-controls" style="display:flex;gap:8px">
+    <button class="btn outline sm" id="orderPrevPage" disabled onclick="changeOrderPage(-1)" title="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span id="orderPageInfo" style="display:flex;align-items:center;min-width:80px;justify-content:center">Página 1 de 1</span>
+    <button class="btn outline sm" id="orderNextPage" disabled onclick="changeOrderPage(1)" title="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</div>
   </section>
 
   <section class="view" id="tasks">
@@ -1160,9 +1168,16 @@ function render(){
 function go(id){if(id==="usuarios"&&nivelAtual()!=="Administrador"){toast("Apenas administradores acessam a tela de usuários.");return;}const antiga=document.getElementById("fotoSection");if(antiga)antiga.remove();fotoAntesTemp=undefined;fotoDepoisTemp=undefined;closeModal();document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));document.querySelectorAll(".page-head").forEach(h=>h.hidden=h.dataset.head!==id);document.getElementById("crumb").textContent=({dashboard:"Painel principal",tasks:"Tarefas diárias",orders:"Ordens de serviço",employees:"Colaboradores",equipment:"Equipamentos",reports:"Relatórios",usuarios:"Usuários",configuracao:"Configuração"})[id];if(window.matchMedia("(max-width:680px)").matches){window.scrollTo({top:0,left:0,behavior:"auto"});const navAtivo=document.querySelector(".nav.active");if(navAtivo)navAtivo.scrollIntoView({block:"nearest",inline:"start",behavior:"smooth"});}}
 document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>go(n.dataset.view)));
 function filterTable(inputId,selectId,bodyId){const q=(document.getElementById(inputId)?.value||"").toLowerCase(),s=document.getElementById(selectId)?.value||"";document.querySelectorAll(`#${bodyId} tr`).forEach(tr=>{const text=tr.innerText.toLowerCase();tr.style.display=text.includes(q)&&(!s||text.includes(s.toLowerCase()))?"":"none";});}
-function filterOrders(){const q=(document.getElementById("orderSearch")?.value||"").toLowerCase(),s=document.getElementById("orderFilter")?.value||"";const reqs=[...data.requests].sort((a,b)=>b.id-a.id).slice(0,9);document.querySelectorAll("#orderBody tr").forEach((tr,i)=>{const r=reqs[i];const texto=tr.innerText.toLowerCase();const busca=texto+" "+(r?String(r.asset||"").replace(/-/g,"").toLowerCase():"");tr.style.display=(!q||busca.includes(q))&&(!s||texto.includes(s.toLowerCase()))?"":"none";});}
+let orderCurrentPage=1;
+const ORDER_PAGE_SIZE=9;
+
+function filterOrders(){const q=(document.getElementById("orderSearch")?.value||"").toLowerCase(),s=document.getElementById("orderFilter")?.value||"";const filtered=[...data.requests].sort((a,b)=>b.id-a.id).filter(r=>!q||`${r.person} ${r.sector} ${r.ref||""} ${r.subject||""} ${r.asset||""}`.toLowerCase().includes(q)).filter(r=>!s||r.status===s);const total=filtered.length;const totalPages=Math.ceil(total/ORDER_PAGE_SIZE)||1;orderCurrentPage=Math.min(orderCurrentPage,totalPages)||1;const reqs=filtered.slice((orderCurrentPage-1)*ORDER_PAGE_SIZE,orderCurrentPage*ORDER_PAGE_SIZE);document.querySelectorAll("#orderBody tr").forEach((tr,i)=>{const r=reqs[i];if(r){tr.style.display="";const texto=tr.innerText.toLowerCase();const busca=tr.innerText.toLowerCase()+" "+(r?String(r.asset||"").replace(/-/g,"").toLowerCase():"");tr.style.display=(!q||busca.includes(q))&&(!s||tr.innerText.toLowerCase().includes(s.toLowerCase()))?"":"none";}else{tr.style.display="none";}});updateOrderPagination(total,totalPages);}
 function reaplicarFiltros(){filterOrders();filterTable("employeeSearch",null,"employeeBody");filterTable("equipmentSearch",null,"equipmentBody");}
-["orderSearch","orderFilter"].forEach(id=>document.getElementById(id).addEventListener(id.endsWith("Search")?"input":"change",()=>filterOrders()));
+["orderSearch","orderFilter"].forEach(id=>document.getElementById(id).addEventListener(id.endsWith("Search")?"input":"change",()=>{orderCurrentPage=1;filterOrders();}));
+
+function updateOrderPagination(total,totalPages){const info=document.getElementById("orderPaginationInfo");const pageInfo=document.getElementById("orderPageInfo");const prevBtn=document.getElementById("orderPrevPage");const nextBtn=document.getElementById("orderNextPage");if(info)info.textContent=`Exibindo ${Math.min((orderCurrentPage-1)*9+1,0)}-${Math.min(orderCurrentPage*9,total)} de ${total} OSs`;if(pageInfo)pageInfo.textContent=`Página ${orderCurrentPage} de ${totalPages||1}`;if(prevBtn)prevBtn.disabled=orderCurrentPage<=1;if(nextBtn)nextBtn.disabled=orderCurrentPage>=totalPages||totalPages<=1;}
+function changeOrderPage(delta){const total=Math.ceil((data.requests||[]).length/9)||1;orderCurrentPage=Math.max(1,Math.min(orderCurrentPage+delta,Math.ceil((data.requests||[]).length/9)||1));filterOrders();}
+
 document.getElementById("employeeSearch").addEventListener("input",()=>filterTable("employeeSearch",null,"employeeBody"));
 document.getElementById("equipmentSearch").addEventListener("input",()=>filterTable("equipmentSearch",null,"equipmentBody"));
 document.getElementById("taskSearch").addEventListener("input",()=>renderBoard());

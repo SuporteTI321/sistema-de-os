@@ -413,9 +413,12 @@ tbody tr:hover{background:#f7faff}
 #dashboard .dash-bar-kpis>div:nth-child(4) .dash-mini-bar i{background:#FF9A8B}
 #dashboard .dash-bar-kpis>div:nth-child(5) .dash-mini-bar i{background:#3DD68C}
 
-#dashboard .dash-dense{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:14px;align-items:start;margin-bottom:14px}
-#dashboard .dash-dense>.panel,#dashboard .dash-side2>.panel{margin:0}
+#dashboard .dash-dense{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:14px;align-items:stretch;margin-bottom:14px}
+#dashboard .dash-dense>.panel,#dashboard .dash-side2>.panel{margin:0;min-width:0}
 #dashboard .dash-side2{display:grid;gap:14px;align-content:start}
+#dashboard .dash-fila{display:flex;flex-direction:column}
+#dashboard .dash-fila .table-wrap{flex:1}
+#dashboard .dash-side2 .panel-head .btn.sm{white-space:nowrap}
 #dashboard .dash-table{min-width:560px}
 #dashboard .dash-table tbody tr{cursor:pointer}
 #dashboard .dash-table tbody tr:hover{background:#FAFAFB}

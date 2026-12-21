@@ -1111,6 +1111,7 @@ function ajustarLoginTeclado(){
 }
 if(window.visualViewport){window.visualViewport.addEventListener("resize",ajustarLoginTeclado);window.visualViewport.addEventListener("scroll",ajustarLoginTeclado);}
 window.addEventListener("resize",ajustarLoginTeclado);
+window.addEventListener("resize",()=>{const __dv=document.getElementById("dashboard");if(__dv&&__dv.classList.contains("active"))renderFilaRecentes();});
 // window.addEventListener("resize",()=>{ORDER_PAGE_SIZE=calculateOrderPageSize();filterOrders();});
 document.addEventListener("focusin",function(ev){if(ev.target&&ev.target.closest&&ev.target.closest("#loginBg"))setTimeout(ajustarLoginTeclado,240);});
 function redefinirDados(){if(!rateLimit("reset_data")){toast("Aguarde um momento antes de tentar novamente.");return;}if(nivelAtual()!=="Administrador"){toast("Apenas administradores podem redefinir os dados.");return;}if(!confirm("Redefinir todos os dados para o padrão?"))return;try{localStorage.removeItem(CHAVE_TECHOS_LOCAL);}catch(e){}location.reload();}
@@ -1126,11 +1127,30 @@ const statusClass=s=>({"Aberta":"open","Em atendimento":"progress","Aguardando p
 const prioClass=p=>p==="Urgente"?"urgent":p==="Alta"?"high":p==="Média"?"medium":"low";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const initials=n=>String(n||"").trim().split(/\s+/).slice(0,2).map(p=>p[0]).join("").toUpperCase();
+function renderFilaRecentes(){
+ const req=data.requests,total=req.length,tbody=document.getElementById("recentBody"),foot=document.getElementById("feedFoot");
+ if(!tbody)return;
+ const montar=n=>[...req].sort((a,b)=>a.id-b.id).slice(0,n).map(r=>`<tr onclick="go('orders')" title="Abrir ordens de serviço"><td class="tk">OS-${r.id}</td><td class="dash-ref" title="${esc(r.ref||r.subject||"")}">${esc(r.ref||r.subject||"Chamado sem referência")}</td><td>${esc(r.person)}<small class="dash-cell-sub">${esc(r.sector)}</small></td><td>${r.due?esc(r.due):"—"}</td><td>${pill(r.status)}</td></tr>`).join("");
+ if(!total){tbody.innerHTML=`<tr><td colspan="5"><div class="dash-empty">Nenhum chamado registrado ainda. <button type="button" class="linkbtn" onclick="openModal('request')">Abrir o primeiro chamado</button></div></td></tr>`;if(foot)foot.textContent="Exibindo 0 de 0 chamados";return;}
+ let visiveis=Math.min(5,total);
+ tbody.innerHTML=montar(visiveis);
+ if(window.innerWidth>1100){
+  const wrap=tbody.closest(".dash-fila")?.querySelector(".table-wrap"),cab=wrap?.querySelector("thead"),linha=tbody.querySelector("tr");
+  if(wrap&&cab&&linha){
+   const altWrap=wrap.getBoundingClientRect().height,altCab=cab.getBoundingClientRect().height,altLinha=linha.getBoundingClientRect().height,espaco=altWrap-altCab;
+   if(altWrap>0&&altLinha>0&&espaco>altLinha){
+    const cabem=Math.max(1,Math.floor((espaco-1)/altLinha));
+    if(cabem!==visiveis){visiveis=Math.min(cabem,total);tbody.innerHTML=montar(visiveis);}
+   }
+  }
+ }
+ if(foot)foot.textContent=`Exibindo ${visiveis} de ${total} chamados`;
+}
 function pill(s){return `<span class="pill ${statusClass(s)}">${esc(s)}</span>`}
 function render(){
  data.tasks.forEach(t=>{puxarAssuntoParaObservacao(t);puxarSetorDaOS(t);});
  const req=data.requests;
- document.getElementById("recentBody").innerHTML=req.length?[...req].sort((a,b)=>a.id-b.id).slice(0,5).map(r=>`<tr onclick="go('orders')" title="Abrir ordens de serviço"><td class="tk">OS-${r.id}</td><td class="dash-ref" title="${esc(r.ref||r.subject||"")}">${esc(r.ref||r.subject||"Chamado sem referência")}</td><td>${esc(r.person)}<small class="dash-cell-sub">${esc(r.sector)}</small></td><td>${r.due?esc(r.due):"—"}</td><td>${pill(r.status)}</td></tr>`).join(""):`<tr><td colspan="5"><div class="dash-empty">Nenhum chamado registrado ainda. <button type="button" class="linkbtn" onclick="openModal('request')">Abrir o primeiro chamado</button></div></td></tr>`;
+
  const initialPageSize=ORDER_PAGE_SIZE;
   document.getElementById("orderBody").innerHTML=[...req].sort((a,b)=>b.id-a.id).slice(0,initialPageSize).map(orderRowHTML).join("");
  document.getElementById("employeeBody").innerHTML=data.employees.map((e,i)=>`<tr><td>${esc(e.loja)}</td><td>${esc(e.sector)}</td><td><b>${esc(e.name)}</b></td><td>${data.requests.filter(r=>r.person===e.name).length}</td><td class="action-col"><div class="icon-actions"><button class="btn outline icon-btn" onclick="editEmployee(${i})" title="Editar colaborador" aria-label="Editar colaborador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button><button class="btn outline icon-btn danger" onclick="deleteEmployee(${i})" title="Excluir colaborador" aria-label="Excluir colaborador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg></button></div></td></tr>`).join("");
@@ -1151,7 +1171,7 @@ function render(){
  // Painel principal: cards, donut e lista
  const share=n=>total?Math.round(n/total*100):0;
  document.getElementById("donutTotal").textContent=total;
- document.getElementById("feedFoot").textContent=`Exibindo ${Math.min(5,total)} de ${total} chamados`;
+
  document.getElementById("fTotal").textContent=`${total} ${total===1?"chamado":"chamados"} na fila`;
  [["fProgress","bProgress",progress],["fWaiting","bWaiting",wait],["fDone","bDone",done]].forEach(([f,b,n])=>{
    document.getElementById(f).textContent=`${share(n)}% do total`;
@@ -1186,9 +1206,10 @@ function render(){
  if(repSecEl)repSecEl.innerHTML=topSetores.length?topSetores.map(([s,n])=>`<div class="rep-bar"><div style="display:flex;justify-content:space-between;margin-bottom:7px;font-size:12.5px"><b>${esc(s)}</b><span class="muted">${n} · ${share(n)}%</span></div><div class="progressbar"><i style="width:${share(n)}%;background:linear-gradient(90deg,var(--brand),var(--brand-2))"></i></div></div>`).join(""):`<p class="muted" style="font-size:12px">Nenhum chamado por setor ainda.</p>`;
  const repCondEl=document.getElementById("repEquipCond");
  if(repCondEl)repCondEl.innerHTML=["Em uso","Em manutenção","Aguardando peça"].map(c=>`<div class="rep-cond-item"><b>${data.equipment.filter(e=>e.condition===c).length}</b><span>${esc(c)}</span></div>`).join("");
+ renderFilaRecentes();
   renderUsuarios(); aplicarNivelAcesso(); salvarLocal(); reaplicarFiltros();
 }
-function go(id){if(id==="usuarios"&&nivelAtual()!=="Administrador"){toast("Apenas administradores acessam a tela de usuários.");return;}const antiga=document.getElementById("fotoSection");if(antiga)antiga.remove();fotoAntesTemp=undefined;fotoDepoisTemp=undefined;closeModal();document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));document.querySelectorAll(".page-head").forEach(h=>h.hidden=h.dataset.head!==id);document.getElementById("crumb").textContent=({dashboard:"Painel principal",tasks:"Tarefas diárias",orders:"Ordens de serviço",employees:"Colaboradores",equipment:"Equipamentos",reports:"Relatórios",usuarios:"Usuários",configuracao:"Configuração"})[id];if(window.matchMedia("(max-width:680px)").matches){window.scrollTo({top:0,left:0,behavior:"auto"});const navAtivo=document.querySelector(".nav.active");if(navAtivo)navAtivo.scrollIntoView({block:"nearest",inline:"start",behavior:"smooth"});}}
+function go(id){if(id==="usuarios"&&nivelAtual()!=="Administrador"){toast("Apenas administradores acessam a tela de usuários.");return;}const antiga=document.getElementById("fotoSection");if(antiga)antiga.remove();fotoAntesTemp=undefined;fotoDepoisTemp=undefined;closeModal();document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));document.querySelectorAll(".page-head").forEach(h=>h.hidden=h.dataset.head!==id);document.getElementById("crumb").textContent=({dashboard:"Painel principal",tasks:"Tarefas diárias",orders:"Ordens de serviço",employees:"Colaboradores",equipment:"Equipamentos",reports:"Relatórios",usuarios:"Usuários",configuracao:"Configuração"})[id];if(window.matchMedia("(max-width:680px)").matches){window.scrollTo({top:0,left:0,behavior:"auto"});const navAtivo=document.querySelector(".nav.active");if(navAtivo)navAtivo.scrollIntoView({block:"nearest",inline:"start",behavior:"smooth"});}if(id==="dashboard")renderFilaRecentes();}
 document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>go(n.dataset.view)));
 function filterTable(inputId,selectId,bodyId){const q=(document.getElementById(inputId)?.value||"").toLowerCase(),s=document.getElementById(selectId)?.value||"";document.querySelectorAll(`#${bodyId} tr`).forEach(tr=>{const text=tr.innerText.toLowerCase();tr.style.display=text.includes(q)&&(!s||text.includes(s.toLowerCase()))?"":"none";});}
 let orderCurrentPage=1;

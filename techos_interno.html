@@ -843,6 +843,69 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
   .panel,.metric{box-shadow:none;border-color:#d7deea}
   body{background:#fff}
 }
+/* ===== Registro (contagem de etiquetas por foto) ===== */
+.reg-new .panel-head{align-items:flex-start}
+.reg-new .panel-head>div{min-width:0}
+body.somente-leitura .reg-new{display:none}
+.reg-drop{position:relative;border:1.5px dashed #c7d2e0;border-radius:14px;background:#fbfcfe;padding:14px;min-height:180px;display:flex;align-items:center;justify-content:center;transition:border-color .15s,background .15s}
+.reg-drop.drag{border-color:var(--brand);background:#fff7f6}
+.reg-drop.has-file{border-style:solid;border-color:var(--line);background:#fff}
+.reg-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;border:0;background:transparent;color:var(--text);text-align:center;padding:24px 12px;border-radius:12px;cursor:pointer;font:inherit}
+.reg-empty:hover{background:#f3f5f9}
+.reg-empty-ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#eef0f4;color:var(--brand);margin-bottom:2px}
+.reg-empty-ico svg{width:26px;height:26px}
+.reg-empty b{font-size:14px}
+.reg-empty small{color:var(--muted);font-size:12px;line-height:1.5;max-width:460px}
+.reg-working{display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 10px;color:var(--muted);font-size:12.5px;font-weight:600}
+.reg-spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:regspin .8s linear infinite}
+@keyframes regspin{to{transform:rotate(360deg)}}
+.reg-stage{display:flex;flex-direction:column;width:100%;min-width:0}
+.reg-imgwrap{position:relative;display:inline-block;max-width:100%;line-height:0;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0f172a}
+.reg-imgwrap canvas{display:block;max-width:100%;max-height:56vh;width:auto;height:auto}
+.reg-imgwrap canvas.reg-overlay{position:absolute;inset:0;width:100%;height:100%}
+.reg-badge{position:absolute;top:10px;left:10px;z-index:2;background:rgba(15,23,42,.82);color:#fff;font-size:11.5px;font-weight:700;line-height:1.3;padding:5px 10px;border-radius:999px;pointer-events:none}
+.reg-result{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#f8fafd}
+.reg-result-main{display:flex;align-items:center;gap:11px;min-width:0}
+.reg-result-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#e6f7f0;color:#0b8a5f;flex:none}
+.reg-result-ico svg{width:18px;height:18px}
+.reg-result-ico.zero{background:#fdecec;color:#b42318}
+.reg-result-main b{display:block;font-size:13.5px}
+.reg-result-main span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;overflow-wrap:anywhere}
+.reg-result .btn{flex:none}
+.reg-hist .table-wrap{margin:0 -1px;padding:0}
+#registro table{min-width:620px}
+#registro th.action-col,#registro td.action-col{text-align:center}
+#registro .icon-actions{justify-content:center}
+.reg-empty-cell{white-space:normal!important;padding:0!important}
+.reg-thumb{width:64px;height:46px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f1f3f7;display:grid;place-items:center;cursor:pointer;vertical-align:middle}
+.reg-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+button.reg-thumb:hover{border-color:var(--brand)}
+.reg-thumb-empty{color:var(--muted);cursor:default}
+.reg-thumb-empty svg{width:18px;height:18px}
+.reg-file{display:inline-block;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.reg-count{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:26px;padding:0 10px;border-radius:999px;background:#e6f7f0;color:#0b8a5f;font-weight:800;font-size:12.5px;font-variant-numeric:tabular-nums}
+.reg-count.zero{background:#fdecec;color:#b42318}
+.reg-modal{width:min(560px,100%)}
+.reg-modal .form{padding:18px 22px 22px}
+.reg-pv-stage{border:1px solid var(--line);border-radius:12px;background:#0f172a;display:grid;place-items:center;min-height:140px;overflow:hidden}
+.reg-pv-stage img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain}
+.reg-pv-meta{display:grid;grid-template-columns:1.6fr 1fr .7fr;gap:10px;margin-top:14px}
+.reg-pv-meta>div{background:#f8fafd;border:1px solid var(--line-2);border-radius:10px;padding:9px 11px;min-width:0}
+.reg-pv-meta span{display:block;font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.reg-pv-meta b{display:block;margin-top:2px;font-size:12.5px;overflow-wrap:anywhere}
+.reg-pv-meta b.num{font-size:17px;letter-spacing:-.02em}
+@media(max-width:680px){
+  .reg-drop{padding:10px;min-height:150px}
+  .reg-new .panel-head .btn{width:100%}
+  .reg-result .btn{width:100%}
+  .reg-pv-meta{grid-template-columns:1fr}
+  #regPreviewBg{padding:0;place-items:stretch}
+  #regPreviewBg .modal{width:100%;min-height:100vh;min-height:100dvh;border-radius:0;display:flex;flex-direction:column}
+  #regPreviewBg .form{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+}
+@media print{
+  .reg-new,.reg-result{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -864,6 +927,7 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
         <button class="nav" data-view="employees"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.2" cy="8.2" r="3.4"/><path d="M3.5 20.2a5.7 5.7 0 0 1 11.4 0"/><path d="M16.2 5.2a3.4 3.4 0 0 1 0 6M17.8 14.6a5.7 5.7 0 0 1 3.2 5.6"/></svg></span><span>Colaboradores</span></button>
         <button class="nav" data-view="equipment"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="18.4" height="12.4" rx="2"/><path d="M9 20.4h6M12 16.4v4"/></svg></span><span>Equipamentos</span></button>
         <button class="nav" data-view="reports"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><rect x="7.5" y="11" width="3.2" height="6" rx="1"/><rect x="13.4" y="7.5" width="3.2" height="9.5" rx="1"/></svg></span><span>Relatórios</span></button>
+        <button class="nav" data-view="registro"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.6A2.6 2.6 0 0 1 6.6 6h1.9l1.2-1.9h4.6L15.5 6h1.9A2.6 2.6 0 0 1 20 8.6v7.8A2.6 2.6 0 0 1 17.4 19H6.6A2.6 2.6 0 0 1 4 16.4z"/><circle cx="12" cy="12.4" r="3.1"/></svg></span><span>Registro</span></button>
         <button class="nav" id="navUsuarios" data-view="usuarios" style="display:none"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.8 19a5.2 5.2 0 0 1 10.4 0"/><path d="M17.5 8.5v6M14.5 11.5h6"/></svg></span><span>Usuários</span></button>
         <button class="nav" id="navConfiguracao" data-view="configuracao"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7M17 6h3M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="14" cy="6" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg></span><span>Configuração</span></button>
       </nav>
@@ -880,6 +944,7 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
   <div class="heading page-head" data-head="employees" hidden><div><h1>Colaboradores e setores</h1><p class="sub">Funcionários que podem solicitar atendimento ao departamento de TI.</p></div><button class="btn primary" onclick="openModal('employee')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Cadastrar colaborador</button></div>
   <div class="heading page-head" data-head="equipment" hidden><div><h1>Patrimônio de informática</h1><p class="sub">Equipamentos vinculados aos setores e colaboradores.</p></div><button class="btn primary" onclick="openModal('equipment')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Cadastrar equipamento</button></div>
   <div class="heading page-head" data-head="reports" hidden><div><h1>Relatórios gerenciais</h1><p class="sub">Indicadores de atendimento e manutenção de TI.</p></div><button class="btn outline" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg>Imprimir relatório</button></div>
+  <div class="heading page-head" data-head="registro" hidden><div><h1>Registro</h1><p class="sub">Conte etiquetas em fotos e acompanhe o histórico de contagens.</p></div><button class="btn primary" onclick="abrirFotoRegistro()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.6A2.6 2.6 0 0 1 6.6 6h1.9l1.2-1.9h4.6L15.5 6h1.9A2.6 2.6 0 0 1 20 8.6v7.8A2.6 2.6 0 0 1 17.4 19H6.6A2.6 2.6 0 0 1 4 16.4z"/><circle cx="12" cy="12.4" r="3.1"/></svg>Nova contagem</button></div>
   <div class="heading page-head" data-head="usuarios" hidden><div><h1>Usuários da aplicação</h1><p class="sub">Contas de acesso ao Sistema de OS e o nível de uso de cada usuário.</p></div><button class="btn primary" onclick="abrirUsuarioModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Novo usuário</button></div>
   <div class="heading page-head" data-head="configuracao" hidden><div><h1>Configuração</h1><p class="sub">Sessão, conexão e ações de dados da aplicação.</p></div></div>
 </header>
@@ -982,6 +1047,66 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
     <div class="panel"><div class="panel-head"><h2>Equipamentos por condição</h2></div><div id="repEquipCond" class="rep-cond"></div></div>
   </section>
 
+  <section class="view" id="registro">
+    <div class="kpis">
+      <div class="kpi kpi-info">
+        <div class="kpi-top"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 12.3V6.6A2.4 2.4 0 0 0 18 4.2h-5.7l-10 10 6.4 6.4z"/><circle cx="15.9" cy="8.4" r="1.5"/></svg></span><span class="kpi-lbl">Total de etiquetas</span></div>
+        <strong id="regTotalGeral">0</strong>
+        <div class="kpi-foot"><span id="regFootGeral">Nenhuma contagem registrada</span></div>
+      </div>
+      <div class="kpi kpi-ok">
+        <div class="kpi-top"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.6A2.6 2.6 0 0 1 6.6 6h1.9l1.2-1.9h4.6L15.5 6h1.9A2.6 2.6 0 0 1 20 8.6v7.8A2.6 2.6 0 0 1 17.4 19H6.6A2.6 2.6 0 0 1 4 16.4z"/><circle cx="12" cy="12.4" r="3.1"/></svg></span><span class="kpi-lbl">Contagens realizadas</span></div>
+        <strong id="regContagens">0</strong>
+        <div class="kpi-foot"><span id="regFootContagens">Fotos analisadas</span></div>
+      </div>
+      <div class="kpi kpi-warn">
+        <div class="kpi-top"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="7" y="11" width="3.2" height="7" rx="1"/><rect x="13.6" y="6.5" width="3.2" height="11.5" rx="1"/></svg></span><span class="kpi-lbl">Média por foto</span></div>
+        <strong id="regMedia">0</strong>
+        <div class="kpi-foot"><span id="regFootMedia">Etiquetas por contagem</span></div>
+      </div>
+      <div class="kpi kpi-danger">
+        <div class="kpi-top"><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></span><span class="kpi-lbl">Maior contagem</span></div>
+        <strong id="regMaior">0</strong>
+        <div class="kpi-foot"><span id="regFootMaior">Recorde em uma foto</span></div>
+      </div>
+    </div>
+
+    <div class="panel reg-new">
+      <div class="panel-head">
+        <div><h2>Nova contagem</h2><p class="panel-sub">Envie uma foto de etiquetas. A contagem é automática, feita no seu dispositivo e salva no histórico.</p></div>
+        <button type="button" class="btn primary" onclick="abrirFotoRegistro()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.6A2.6 2.6 0 0 1 6.6 6h1.9l1.2-1.9h4.6L15.5 6h1.9A2.6 2.6 0 0 1 20 8.6v7.8A2.6 2.6 0 0 1 17.4 19H6.6A2.6 2.6 0 0 1 4 16.4z"/><circle cx="12" cy="12.4" r="3.1"/></svg>Escolher foto</button>
+      </div>
+      <input type="file" id="registroFoto" accept="image/*" hidden onchange="processarFotoRegistro(this)">
+      <div class="reg-drop" id="regDrop">
+        <button type="button" class="reg-empty" id="regEmpty" onclick="abrirFotoRegistro()">
+          <span class="reg-empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2.6"/><circle cx="8.6" cy="9.4" r="1.6"/><path d="m3.8 17 4.6-4.4 3.4 3.1 3.2-3 5.2 4.6"/></svg></span>
+          <b>Arraste uma foto aqui ou clique para escolher</b>
+          <small>JPG, PNG ou WebP · a contagem de etiquetas é automática e a imagem é analisada no próprio navegador.</small>
+        </button>
+        <div class="reg-working" id="regWorking" hidden><span class="reg-spin" aria-hidden="true"></span><span>Analisando a imagem e contando etiquetas...</span></div>
+        <div class="reg-stage" id="regStage" hidden>
+          <div class="reg-imgwrap">
+            <canvas id="regCanvas" aria-label="Foto analisada com as etiquetas detectadas"></canvas>
+            <canvas id="regOverlay" class="reg-overlay" aria-hidden="true"></canvas>
+            <span class="reg-badge" id="regBadge">0 etiquetas</span>
+          </div>
+        </div>
+      </div>
+      <div class="reg-result" id="regResultado" hidden>
+        <div class="reg-result-main">
+          <span class="reg-result-ico" id="regResultIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><b id="regResultTxt"></b><span id="regResultSub"></span></div>
+        </div>
+        <button type="button" class="btn outline sm" onclick="abrirFotoRegistro()">Nova foto</button>
+      </div>
+    </div>
+
+    <div class="panel reg-hist">
+      <div class="panel-head"><div><h2>Histórico de contagens</h2><p class="panel-sub" id="regHistSub">Os registros são carregados automaticamente.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>FOTO</th><th>DATA E HORA</th><th>ARQUIVO</th><th>ETIQUETAS</th><th class="action-col">AÇÃO</th></tr></thead><tbody id="regHistorico"></tbody></table></div>
+    </div>
+  </section>
+
   <section class="view" id="usuarios">
     <div class="panel"><div class="panel-head"><h2>Usuários cadastrados</h2><input class="control search" id="userSearch" placeholder="Buscar usuário, e-mail ou nível..." oninput="renderUsuarios()"></div><div class="table-wrap"><table><thead><tr><th>USUÁRIO</th><th>E-MAIL</th><th>NÍVEL DE ACESSO</th><th class="action-col">AÇÃO</th></tr></thead><tbody id="userBody"></tbody></table></div><p class="muted" style="font-size:11px;margin-top:16px">Níveis de uso: <b>Administrador</b> (acesso total, incluindo esta tela), <b>Técnico</b> (uso operacional de chamados, equipamentos e tarefas) e <b>Visualizador</b> (somente leitura).</p></div>
   </section>
@@ -1010,8 +1135,9 @@ tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #b42318}
 <div class="modal-bg novo-bg" id="usuarioBg" onclick="if(event.target===this)fecharUsuarioModal()"><div class="modal novo-modal" role="dialog" aria-modal="true" aria-labelledby="usuarioTitle"><div class="modal-head"><h2 id="usuarioTitle">Novo usuário</h2><button type="button" class="x" onclick="fecharUsuarioModal()" aria-label="Fechar">×</button></div><form class="form" id="usuarioForm" onsubmit="criarUsuario(event)"><p class="sub" style="margin:0 0 14px">Defina nome, e-mail, senha inicial e o nível de uso da aplicação.</p><div class="field"><label for="usuarioNome">Nome completo *</label><input id="usuarioNome" type="text" required autocomplete="off" placeholder="Nome do usuário"></div><div class="field" style="margin-top:12px"><label for="usuarioEmail">E-mail *</label><input id="usuarioEmail" type="email" required autocomplete="off" placeholder="usuario@email.com"></div><div class="field" id="usuarioSenhaWrap" style="margin-top:12px"><label for="usuarioSenha">Senha inicial *</label><input id="usuarioSenha" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></div><div class="field" style="margin-top:12px"><label for="usuarioNivel">Nível de uso da aplicação *</label><select id="usuarioNivel" onchange="atualizarHintNivel()"><option>Administrador</option><option>Técnico</option><option>Visualizador</option></select><small class="muted" id="nivelHint" style="margin-top:6px;display:block"></small></div><div class="form-actions"><button type="button" class="btn light" onclick="fecharUsuarioModal()">Cancelar</button><button class="btn primary" type="submit" id="usuarioSubmit">Criar usuário</button></div></form></div></div>
 <div class="modal-bg novo-bg" id="senhaBg" onclick="if(event.target===this)fecharSenhaModal()"><div class="modal novo-modal" role="dialog" aria-modal="true" aria-labelledby="senhaTitle"><div class="modal-head"><h2 id="senhaTitle">Redefinir senha</h2><button type="button" class="x" onclick="fecharSenhaModal()" aria-label="Fechar">&times;</button></div><form class="form" id="senhaForm" onsubmit="definirNovaSenha(event)"><p class="sub" id="senhaResumo" style="margin:0 0 14px"></p><div id="senhaDiretoBox" hidden><div class="field"><label for="senhaNova">Nova senha *</label><input id="senhaNova" type="password" minlength="6" required autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></div><div class="field" style="margin-top:12px"><label for="senhaConfirma">Confirmar nova senha *</label><input id="senhaConfirma" type="password" minlength="6" required autocomplete="new-password" placeholder="Repita a nova senha"></div><button type="button" class="login-resend" id="senhaLinkTexto" onclick="enviarLinkRedefinicao()">Prefere enviar um link por e-mail?</button><div class="form-actions"><button type="button" class="btn light" onclick="fecharSenhaModal()">Cancelar</button><button class="btn primary" type="submit" id="senhaSubmit">Definir senha</button></div></div><div id="senhaOffBox" hidden><p class="sub" id="senhaOffMsg" style="margin:0 0 14px"></p><div class="form-actions"><button type="button" class="btn light" onclick="fecharSenhaModal()">Fechar</button><button type="button" class="btn primary" id="senhaLinkBtn" onclick="enviarLinkRedefinicao()">Enviar link por e-mail</button></div></div></form></div></div>
 <div class="modal-bg novo-bg" id="recuperarBg" onclick="if(event.target===this)fecharRecuperacao()"><div class="modal novo-modal" role="dialog" aria-modal="true" aria-labelledby="recuperarTitle"><div class="modal-head"><h2 id="recuperarTitle">Criar nova senha</h2><button type="button" class="x" onclick="fecharRecuperacao()" aria-label="Fechar">&times;</button></div><form class="form" id="recuperarForm" onsubmit="salvarSenhaRecuperacao(event)"><p class="sub" style="margin:0 0 14px">Você acessou por um link de redefinição. Defina uma nova senha para entrar.</p><div class="field"><label for="recuperarNova">Nova senha *</label><input id="recuperarNova" type="password" minlength="6" required autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></div><div class="field" style="margin-top:12px"><label for="recuperarConfirma">Confirmar nova senha *</label><input id="recuperarConfirma" type="password" minlength="6" required autocomplete="new-password" placeholder="Repita a nova senha"></div><div class="form-actions"><button type="button" class="btn light" onclick="fecharRecuperacao()">Cancelar</button><button class="btn primary" type="submit" id="recuperarSubmit">Salvar senha</button></div></form></div></div>
+<div class="modal-bg novo-bg" id="regPreviewBg" onclick="if(event.target===this)fecharPreviewRegistro()"><div class="modal reg-modal" role="dialog" aria-modal="true" aria-labelledby="regPreviewTitle"><div class="modal-head"><h2 id="regPreviewTitle">Contagem</h2><button type="button" class="x" onclick="fecharPreviewRegistro()" aria-label="Fechar">&times;</button></div><div class="form"><div class="reg-pv-stage"><img id="regPreviewImg" alt="Imagem analisada com as etiquetas detectadas"></div><div class="reg-pv-meta" id="regPreviewMeta"></div><div class="form-actions"><button type="button" class="btn outline" id="regPreviewDel" style="color:var(--danger);border-color:#f0c6c6" onclick="excluirRegistro(regPreviewId)">Excluir</button><button type="button" class="btn primary" onclick="fecharPreviewRegistro()">Fechar</button></div></div></div></div>
 <div class="modal-bg novo-bg" id="produtoBg" onclick="if(event.target===this)fecharProdutoModal()"><div class="modal novo-modal" role="dialog" aria-modal="true" aria-labelledby="produtoTitle"><div class="modal-head"><h2 id="produtoTitle">Dados do Produto</h2><button type="button" class="x" onclick="fecharProdutoModal()" aria-label="Fechar">&times;</button></div><form class="form" id="produtoForm" onsubmit="salvarProdutoDetalhes(event)"><p class="sub" style="margin:0 0 14px">Preencha as informações do produto selecionado.</p><div class="field"><label for="produtoMarca">Marca *</label><select id="produtoMarca" required><option value="">Selecione a marca</option></select></div><div class="field" style="margin-top:12px"><label for="produtoModelo">Modelo *</label><select id="produtoModelo" required><option value="">Selecione o modelo</option></select></div><div class="field" style="margin-top:12px"><label for="produtoCodigo">Código *</label><select id="produtoCodigo" required><option value="">Selecione o código</option></select></div><div class="form-actions"><button type="button" class="btn light" onclick="fecharProdutoModal()">Cancelar</button><button class="btn primary" type="submit" id="produtoSubmit">Salvar</button></div></form></div></div><div class="toast" id="toast"></div>
-<script nonce="{{CSP_NONCE}}">
+<script nonce="soNBPrE66Is8GG36">
 const CSP_NONCE=(function(){const a="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";let r="";for(let i=0;i<16;i++)r+=a[Math.floor(Math.random()*a.length)];return r;})();
 const CHAVE_TECHOS_LOCAL="techos-sistema-os-v1";
 const CONFIG_SUPABASE={url:"https://xhkwnuglkbglvkrmgkke.supabase.co",anonKey:"sb_publishable_JgpXKmSGWv9RBwQj_PbVgA_0bEjhBlt"};
@@ -1023,11 +1149,11 @@ let usuarioFirebase=null,syncTimer=null;
 function salvarLocal(){try{localStorage.setItem(CHAVE_TECHOS_LOCAL,JSON.stringify({version:1,data:data,equipmentOptions:equipmentOptions}));}catch(e){}if(supabaseAtivo)sincronizarSupabaseDebounced();else sincronizarNuvemDebounced();}
 function sincronizarNuvemDebounced(){if(!firebaseAtivo||!usuarioFirebase?.idToken)return;clearTimeout(syncTimer);syncTimer=setTimeout(sincronizarNuvem,800);}
 async function sincronizarNuvem(){if(!firebaseAtivo||!usuarioFirebase?.idToken)return;try{const url=`https://firestore.googleapis.com/v1/projects/${CONFIG_FIREBASE.projectId}/databases/(default)/documents/usuarios/${usuarioFirebase.uid}/estado?updateMask.fieldPaths=estado&updateMask.fieldPaths=atualizadoEm`;await fetch(url,{method:"PATCH",headers:{Authorization:`Bearer ${usuarioFirebase.idToken}`,"Content-Type":"application/json"},body:JSON.stringify({fields:{estado:{stringValue:JSON.stringify({data:data,equipmentOptions:equipmentOptions})},atualizadoEm:{timestampValue:new Date().toISOString()}}})});}catch(e){}}
-async function baixarEstadoNuvem(){try{const url=`https://firestore.googleapis.com/v1/projects/${CONFIG_FIREBASE.projectId}/databases/(default)/documents/usuarios/${usuarioFirebase.uid}/estado`;const r=await fetch(url,{headers:{Authorization:`Bearer ${usuarioFirebase.idToken}`}});if(r.status===404){await sincronizarNuvem();return;}if(!r.ok)return;const doc=await r.json();const bruto=doc.fields?.estado?.stringValue;if(!bruto)return;const est=JSON.parse(bruto);if(est.data){data.requests=est.data.requests||data.requests;data.employees=est.data.employees||data.employees;data.tasks=est.data.tasks||data.tasks;data.equipment=est.data.equipment||data.equipment;if(Array.isArray(est.data.perfis))data.perfis=est.data.perfis;}if(est.equipmentOptions){Object.keys(equipmentOptions).forEach(k=>{if(Array.isArray(est.equipmentOptions[k]))equipmentOptions[k]=est.equipmentOptions[k];});}migrarTiposManutencao();render();}catch(e){}}
+async function baixarEstadoNuvem(){try{const url=`https://firestore.googleapis.com/v1/projects/${CONFIG_FIREBASE.projectId}/databases/(default)/documents/usuarios/${usuarioFirebase.uid}/estado`;const r=await fetch(url,{headers:{Authorization:`Bearer ${usuarioFirebase.idToken}`}});if(r.status===404){await sincronizarNuvem();return;}if(!r.ok)return;const doc=await r.json();const bruto=doc.fields?.estado?.stringValue;if(!bruto)return;const est=JSON.parse(bruto);if(est.data){data.requests=est.data.requests||data.requests;data.employees=est.data.employees||data.employees;data.tasks=est.data.tasks||data.tasks;data.equipment=est.data.equipment||data.equipment;if(Array.isArray(est.data.perfis))data.perfis=est.data.perfis;if(Array.isArray(est.data.registros))data.registros=est.data.registros;}if(est.equipmentOptions){Object.keys(equipmentOptions).forEach(k=>{if(Array.isArray(est.equipmentOptions[k]))equipmentOptions[k]=est.equipmentOptions[k];});}migrarTiposManutencao();render();}catch(e){}}
 function mostrarUsuarioNuvem(){const u=document.getElementById("fbUsuario"),b=document.getElementById("btnSairFb");if(u)u.textContent=usuarioSupabase?`Conectado: ${usuarioSupabase.email}`:"";if(b)b.hidden=!usuarioSupabase;agendarLogoutInatividade();aplicarNivelAcesso();}
 function sincronizarSupabaseDebounced(){if(!supabaseAtivo||!usuarioSupabase?.accessToken)return;clearTimeout(syncSupaTimer);syncSupaTimer=setTimeout(sincronizarSupabase,800);}
 async function sincronizarSupabase(){if(!supabaseAtivo||!usuarioSupabase?.accessToken)return;try{await fetch(`${CONFIG_SUPABASE.url}/rest/v1/techos_estado`,{method:"POST",headers:{apikey:CONFIG_SUPABASE.anonKey,Authorization:`Bearer ${usuarioSupabase.accessToken}`,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,user_id:usuarioSupabase.uid,dados:{data:data,equipmentOptions:equipmentOptions},atualizado_em:new Date().toISOString()})});}catch(e){}}
-async function baixarEstadoSupabase(){try{const r=await fetch(`${CONFIG_SUPABASE.url}/rest/v1/techos_estado?id=eq.1&user_id=eq.${usuarioSupabase.uid}&select=dados`,{headers:{apikey:CONFIG_SUPABASE.anonKey,Authorization:`Bearer ${usuarioSupabase.accessToken}`}});if(r.status===404){await sincronizarSupabase();return;}if(!r.ok)return;const rows=await r.json();const est=rows?.[0]?.dados;if(!est)return;if(est.data){data.requests=est.data.requests||data.requests;data.employees=est.data.employees||data.employees;data.tasks=est.data.tasks||data.tasks;data.equipment=est.data.equipment||data.equipment;if(Array.isArray(est.data.perfis))data.perfis=est.data.perfis;}if(est.equipmentOptions){Object.keys(equipmentOptions).forEach(k=>{if(Array.isArray(est.equipmentOptions[k]))equipmentOptions[k]=est.equipmentOptions[k];});}migrarTiposManutencao();render();}catch(e){}}
+async function baixarEstadoSupabase(){try{const r=await fetch(`${CONFIG_SUPABASE.url}/rest/v1/techos_estado?id=eq.1&user_id=eq.${usuarioSupabase.uid}&select=dados`,{headers:{apikey:CONFIG_SUPABASE.anonKey,Authorization:`Bearer ${usuarioSupabase.accessToken}`}});if(r.status===404){await sincronizarSupabase();return;}if(!r.ok)return;const rows=await r.json();const est=rows?.[0]?.dados;if(!est)return;if(est.data){data.requests=est.data.requests||data.requests;data.employees=est.data.employees||data.employees;data.tasks=est.data.tasks||data.tasks;data.equipment=est.data.equipment||data.equipment;if(Array.isArray(est.data.perfis))data.perfis=est.data.perfis;if(Array.isArray(est.data.registros))data.registros=est.data.registros;}if(est.equipmentOptions){Object.keys(equipmentOptions).forEach(k=>{if(Array.isArray(est.equipmentOptions[k]))equipmentOptions[k]=est.equipmentOptions[k];});}migrarTiposManutencao();render();}catch(e){}}
 // Rate limit apenas para ações sensíveis (não login)
 const RATE_LIMIT_MS=1000;
 const rateLimitMap=new Map();
@@ -1086,7 +1212,7 @@ async function verificarResetDireto(){const alvo=senhaPerfil,off=document.getEle
 async function definirNovaSenha(e){e.preventDefault();if(!senhaPerfil||nivelAtual()!=="Administrador")return;if(!resetDiretoDisponivel){toast("A definição direta não está disponível. Use o link por e-mail.");return;}const s=document.getElementById("senhaNova").value,c=document.getElementById("senhaConfirma").value;if(s.length<6){toast("A senha deve ter pelo menos 6 caracteres.");return;}if(s!==c){toast("As senhas não coincidem.");return;}const alvo=senhaPerfil,b=document.getElementById("senhaSubmit");b.disabled=true;b.textContent="Redefinindo...";try{const r=await fetch(`${CONFIG_SUPABASE.url}/rest/v1/rpc/techos_reset_password`,{method:"POST",headers:{apikey:CONFIG_SUPABASE.anonKey,Authorization:`Bearer ${usuarioSupabase?.accessToken||""}`,"Content-Type":"application/json"},body:JSON.stringify({target_email:alvo.email,new_password:s})});let j={};try{j=await r.json();}catch(e){}if(!r.ok){const m=String(j.message||j.details||"");if(r.status===404){resetDiretoDisponivel=false;document.getElementById("senhaDiretoBox").hidden=true;const off=document.getElementById("senhaOffBox");off.hidden=false;document.getElementById("senhaOffMsg").textContent="A definição direta ainda não está habilitada no Supabase. Use o link por e-mail.";toast("Definição direta indisponível. Use o link por e-mail.");}else if(/not_authorized/i.test(m)){toast("Seu usuário não está autorizado a definir senhas.");}else if(/user_not_found/i.test(m)){toast("Usuário não encontrado no Supabase. A conta pode ter sido removida.");}else if(/weak_password/i.test(m)){toast("A senha deve ter pelo menos 6 caracteres.");}else if(r.status===401){toast("Sessão expirada. Entre novamente.");}else{toast("Não foi possível redefinir a senha agora.");}return;}fecharSenhaModal();toast("Senha redefinida. O usuário já pode entrar com a nova senha.");}catch(err){toast("Falha de conexão ao redefinir a senha.");}finally{b.disabled=false;b.textContent="Definir senha";}}
 async function enviarLinkRedefinicao(){if(!senhaPerfil)return;const alvo=senhaPerfil,b1=document.getElementById("senhaLinkBtn"),b2=document.getElementById("senhaLinkTexto"),t1=b1.textContent,t2=b2.textContent;if(b1){b1.disabled=true;b1.textContent="Enviando...";}if(b2){b2.disabled=true;b2.textContent="Enviando...";}try{if(!supabaseAtivo)throw new Error("off");const body={email:alvo.email};if(/^https?:$/.test(location.protocol))body.redirect_to=location.origin+location.pathname;const r=await fetch(`${CONFIG_SUPABASE.url}/auth/v1/recover`,{method:"POST",headers:{apikey:CONFIG_SUPABASE.anonKey,"Content-Type":"application/json"},body:JSON.stringify(body)});if(r.status===429)throw new Error("rate");if(!r.ok)throw new Error("recover");fecharSenhaModal();toast(`Link de redefinição solicitado para ${alvo.email}. Verifique a caixa de entrada e o spam.`);}catch(err){if(err.message==="off")toast("A redefinição por e-mail requer o acesso pela nuvem (Supabase).");else if(err.message==="rate")toast("Aguarde alguns minutos antes de enviar outro link.");else toast("Não foi possível enviar o link agora.");}finally{if(b1){b1.disabled=false;b1.textContent=t1;}if(b2){b2.disabled=false;b2.textContent=t2;}}}
 async function criarUsuario(e){if(!rateLimit("create_user")){toast("Aguarde um momento antes de tentar novamente.");return;}e.preventDefault();if(nivelAtual()!=="Administrador"){toast("Apenas administradores podem gerenciar usuários.");return;}const nome=document.getElementById("usuarioNome").value.trim(),email=document.getElementById("usuarioEmail").value.trim(),nivel=document.getElementById("usuarioNivel").value;if(editingPerfil){editingPerfil.nome=nome;editingPerfil.nivel=nivel;fecharUsuarioModal();salvarLocal();renderUsuarios();aplicarNivelAcesso();toast("Usuário atualizado.");return;}if(!supabaseAtivo){toast("Criar usuários requer o acesso pela nuvem (Supabase).");return;}const senha=document.getElementById("usuarioSenha").value;if((data.perfis||[]).some(p=>String(p.email||"").trim().toLowerCase()===email.toLowerCase())){toast("Este e-mail já está na lista de usuários. Edite o nível dele.");return;}try{const r=await fetch(`${CONFIG_SUPABASE.url}/auth/v1/signup`,{method:"POST",headers:{apikey:CONFIG_SUPABASE.anonKey,"Content-Type":"application/json"},body:JSON.stringify({email:email,password:senha,data:{nome:nome}})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error("signup");const uid=j.id||j.user?.id||null;const meuEmail=String(usuarioSupabase?.email||"").trim();if(meuEmail&&!(data.perfis||[]).some(p=>String(p.email||"").trim().toLowerCase()===meuEmail.toLowerCase()))data.perfis.push({nome:meuEmail.split("@")[0],email:meuEmail,nivel:"Administrador",uid:usuarioSupabase?.uid||null,criadoEm:new Date().toISOString()});data.perfis.push({nome:nome,email:email,nivel:nivel,uid:uid,criadoEm:new Date().toISOString()});fecharUsuarioModal();salvarLocal();renderUsuarios();aplicarNivelAcesso();toast(j.access_token?"Usuário criado e já pode entrar com a senha definida.":"Usuário criado — ele precisa confirmar o e-mail recebido para entrar.");}catch(err){toast("Não foi possível criar o usuário. Verifique se o cadastro público está habilitado no Supabase (Authentication → Providers → Email).");}}
-document.addEventListener("keydown",ev=>{if(ev.key!=="Escape")return;if(document.getElementById("recuperarBg")?.classList.contains("show"))fecharRecuperacao();else if(document.getElementById("senhaBg")?.classList.contains("show"))fecharSenhaModal();else if(document.getElementById("usuarioBg")?.classList.contains("show"))fecharUsuarioModal();});
+document.addEventListener("keydown",ev=>{if(ev.key!=="Escape")return;if(document.getElementById("regPreviewBg")?.classList.contains("show")){fecharPreviewRegistro();return;}if(document.getElementById("recuperarBg")?.classList.contains("show"))fecharRecuperacao();else if(document.getElementById("senhaBg")?.classList.contains("show"))fecharSenhaModal();else if(document.getElementById("usuarioBg")?.classList.contains("show"))fecharUsuarioModal();});
 async function descobrirConfigFirebase(){if(firebaseAtivo)return true;if(!CONFIG_FIREBASE.projectId||!/^https?:$/.test(location.protocol))return false;try{const r=await fetch(`https://${CONFIG_FIREBASE.projectId}.firebaseapp.com/__/firebase/init.json`);if(!r.ok)return false;const cfg=await r.json();if(cfg.apiKey&&cfg.appId){CONFIG_FIREBASE.apiKey=cfg.apiKey;CONFIG_FIREBASE.appId=cfg.appId;if(cfg.authDomain)CONFIG_FIREBASE.authDomain=cfg.authDomain;firebaseAtivo=true;return true;}}catch(e){}return false;}
 async function iniciarFirebase(){if(supabaseAtivo){let sessaoS=null;try{sessaoS=JSON.parse(localStorage.getItem("techos-supabase-sessao"));}catch(e){}if(sessaoS&&sessaoS.accessToken&&sessaoS.expiraEm>Date.now()){if(!inatividadeExpiradaSalva()){usuarioSupabase=sessaoS;retomarControleInatividade();mostrarUsuarioNuvem();await baixarEstadoSupabase();return;}try{localStorage.removeItem("techos-supabase-sessao");localStorage.removeItem("techos-firebase-sessao");localStorage.removeItem(CHAVE_ULTIMA_ATIVIDADE);localStorage.setItem(CHAVE_SESSAO_EXPIRADA,JSON.stringify({email:sessaoS.email||"",em:Date.now()}));}catch(e){}}document.getElementById("loginBg").classList.add("show");mostrarReenviarConfirmacao(false);ajustarLoginTeclado();mostrarAvisoSessaoExpirada();return;}if(!firebaseAtivo)await descobrirConfigFirebase();if(!firebaseAtivo)return;let sessao=null;try{sessao=JSON.parse(localStorage.getItem("techos-firebase-sessao"));}catch(e){}if(sessao&&sessao.idToken&&sessao.expiraEm>Date.now()){if(!inatividadeExpiradaSalva()){usuarioFirebase=sessao;retomarControleInatividade();mostrarUsuarioFirebase();await baixarEstadoNuvem();return;}try{localStorage.removeItem("techos-firebase-sessao");localStorage.removeItem("techos-supabase-sessao");localStorage.removeItem(CHAVE_ULTIMA_ATIVIDADE);localStorage.setItem(CHAVE_SESSAO_EXPIRADA,JSON.stringify({email:sessao.email||"",em:Date.now()}));}catch(e){}}document.getElementById("loginBg").classList.add("show");ajustarLoginTeclado();mostrarAvisoSessaoExpirada();}
 function ajustarLoginTeclado(){
@@ -1120,9 +1246,10 @@ const data={
  employees:[],
  tasks:[],
  equipment:[],
- perfis:[]
+ perfis:[],
+ registros:[]
 };
-try{const __salvo=JSON.parse(localStorage.getItem(CHAVE_TECHOS_LOCAL));if(__salvo&&__salvo.version===1&&__salvo.data&&Array.isArray(__salvo.data.requests)&&Array.isArray(__salvo.data.employees)&&Array.isArray(__salvo.data.tasks)&&Array.isArray(__salvo.data.equipment)){data.requests=__salvo.data.requests;data.employees=__salvo.data.employees;data.tasks=__salvo.data.tasks;data.equipment=__salvo.data.equipment;if(Array.isArray(__salvo.data.perfis))data.perfis=__salvo.data.perfis;}}catch(e){}
+try{const __salvo=JSON.parse(localStorage.getItem(CHAVE_TECHOS_LOCAL));if(__salvo&&__salvo.version===1&&__salvo.data&&Array.isArray(__salvo.data.requests)&&Array.isArray(__salvo.data.employees)&&Array.isArray(__salvo.data.tasks)&&Array.isArray(__salvo.data.equipment)){data.requests=__salvo.data.requests;data.employees=__salvo.data.employees;data.tasks=__salvo.data.tasks;data.equipment=__salvo.data.equipment;if(Array.isArray(__salvo.data.perfis))data.perfis=__salvo.data.perfis;if(Array.isArray(__salvo.data.registros))data.registros=__salvo.data.registros;}}catch(e){}
 const statusClass=s=>({"Aberta":"open","Em atendimento":"progress","Aguardando peça":"waiting","Concluída":"done"}[s]||"open");
 const prioClass=p=>p==="Urgente"?"urgent":p==="Alta"?"high":p==="Média"?"medium":"low";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1147,6 +1274,344 @@ function renderFilaRecentes(){
  if(foot)foot.textContent=`Exibindo ${visiveis} de ${total} chamados`;
 }
 function pill(s){return `<span class="pill ${statusClass(s)}">${esc(s)}</span>`}
+function analisarEtiquetasCanvas(cv){
+ // Contagem automatica de etiquetas (regioes com texto) em uma foto, 100% no navegador.
+ // Pipeline: cinza -> gradiente -> limiar de Otsu -> dilatacao morfologica -> componentes conexos -> agrupa palavras em linhas -> agrupa linhas em blocos (etiquetas).
+ const W=cv.width,H=cv.height,vazio={total:0,caixas:[]};
+ if(!W||!H)return vazio;
+ let px;try{px=cv.getContext("2d",{willReadFrequently:true}).getImageData(0,0,W,H).data;}catch(e){return vazio;}
+ const N=W*H,gray=new Uint8Array(N);
+ for(let i=0,j=0;i<N;i++,j+=4)gray[i]=(px[j]*77+px[j+1]*150+px[j+2]*29)>>8;
+ const grad=new Uint8Array(N),hist=new Uint32Array(256);
+ for(let y=1;y<H-1;y++){
+  const r=y*W;
+  for(let x=1;x<W-1;x++){
+   const i=r+x;
+   const gx=(gray[i-W+1]+(gray[i+1]<<1)+gray[i+W+1])-(gray[i-W-1]+(gray[i-1]<<1)+gray[i+W-1]);
+   const gy=(gray[i+W-1]+(gray[i+W]<<1)+gray[i+W+1])-(gray[i-W-1]+(gray[i-W]<<1)+gray[i-W+1]);
+   const g=Math.min(255,(Math.abs(gx)+Math.abs(gy))>>2);
+   grad[i]=g;hist[g]++;
+  }
+ }
+ let soma=0,pesoB=0,somaB=0,melhor=-1,limiar=18;const total=W*H;
+ for(let t=0;t<256;t++)soma+=t*hist[t];
+ for(let t=0;t<256;t++){
+  pesoB+=hist[t];if(!pesoB)continue;const pesoF=total-pesoB;if(!pesoF)break;
+  somaB+=t*hist[t];const mB=somaB/pesoB,mF=(soma-somaB)/pesoF;
+  const v=pesoB*pesoF*(mB-mF)*(mB-mF);if(v>melhor){melhor=v;limiar=t;}
+ }
+ limiar=Math.max(16,Math.min(70,limiar+4));
+ const edge=new Uint8Array(N);
+ for(let i=0;i<N;i++)if(grad[i]>limiar)edge[i]=1;
+ const rH=Math.max(2,Math.min(5,Math.round(W*0.006)));
+ const hd=new Uint8Array(N);
+ for(let y=0;y<H;y++){
+  const r=y*W;let c=0;const lim=Math.min(W-1,rH);
+  for(let x=0;x<=lim;x++)c+=edge[r+x];
+  for(let x=0;x<W;x++){
+   hd[r+x]=c>0?1:0;
+   const add=x+rH+1,rem=x-rH;
+   if(add<W)c+=edge[r+add];
+   if(rem>=0)c-=edge[r+rem];
+  }
+ }
+ const rV=Math.max(1,Math.min(2,Math.round(H*0.0035)));
+ const dil=new Uint8Array(N);
+ for(let x=0;x<W;x++){
+  let c=0;const lim=Math.min(H-1,rV);
+  for(let y=0;y<=lim;y++)c+=hd[y*W+x];
+  for(let y=0;y<H;y++){
+   dil[y*W+x]=c>0?1:0;
+   const add=y+rV+1,rem=y-rV;
+   if(add<H)c+=hd[add*W+x];
+   if(rem>=0)c-=hd[rem*W+x];
+  }
+ }
+ const comp=new Int32Array(N).fill(-1),pilha=new Int32Array(N),brutas=[];
+ for(let i=0;i<N;i++){
+  if(!dil[i]||comp[i]>=0)continue;
+  const id=brutas.length;let top=0;pilha[top++]=i;comp[i]=id;
+  let x0=W,x1=0,y0=H,y1=0,area=0,eArea=0;
+  while(top){
+   const p=pilha[--top];const y=(p/W)|0,x=p-y*W;
+   area++;if(edge[p])eArea++;
+   if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+   if(x>0&&dil[p-1]&&comp[p-1]<0){comp[p-1]=id;pilha[top++]=p-1;}
+   if(x<W-1&&dil[p+1]&&comp[p+1]<0){comp[p+1]=id;pilha[top++]=p+1;}
+   if(y>0&&dil[p-W]&&comp[p-W]<0){comp[p-W]=id;pilha[top++]=p-W;}
+   if(y<H-1&&dil[p+W]&&comp[p+W]<0){comp[p+W]=id;pilha[top++]=p+W;}
+  }
+  brutas.push({x:x0,y:y0,w:x1-x0+1,h:y1-y0+1,area,eArea});
+ }
+ const juntar=(lista,teste)=>{
+  let mudou=true;
+  while(mudou){
+   mudou=false;
+   lista.sort((a,b)=>(a.y-b.y)||(a.x-b.x));
+   for(let i=0;i<lista.length&&!mudou;i++){
+    for(let j=i+1;j<lista.length;j++){
+     const a=lista[i],b=lista[j];
+     if(!teste(a,b))continue;
+     const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);
+     lista[i]={x,y,w:Math.max(a.x+a.w,b.x+b.w)-x,h:Math.max(a.y+a.h,b.y+b.h)-y,area:a.area+b.area,eArea:a.eArea+b.eArea};
+     lista.splice(j,1);mudou=true;break;
+    }
+   }
+  }
+  return lista;
+ };
+ const palavras=brutas.filter(b=>{
+  if(b.w<Math.max(8,W*0.012)||b.h<Math.max(6,H*0.012)||b.h>H*0.16)return false;
+  if(b.w/b.h<0.9||b.w/b.h>22)return false;
+  const bb=b.w*b.h,dens=b.eArea/bb,fill=b.area/bb;
+  return dens>=0.03&&dens<=0.55&&fill>=0.07;
+ });
+ const linhas=juntar(palavras.slice(),(a,b)=>{
+  const ov=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
+  if(ov<0.55*Math.min(a.h,b.h))return false;
+  const hr=Math.max(a.h,b.h)/Math.min(a.h,b.h);if(hr>2)return false;
+  const gap=Math.max(a.x,b.x)-Math.min(a.x+a.w,b.x+b.w);
+  return gap<=Math.max(a.h,b.h)*1.1;
+ }).filter(b=>{
+  if(b.w/b.h<1.3||b.w/b.h>18)return false;
+  if(b.h<Math.max(6,H*0.012)||b.h>H*0.13)return false;
+  if(b.eArea<24)return false;
+  const dens=b.eArea/(b.w*b.h),fill=b.area/(b.w*b.h);
+  return dens>=0.025&&dens<=0.62&&fill>=0.5;
+ });
+ const blocos=juntar(linhas.slice(),(a,b)=>{
+  const cima=a.y<=b.y?a:b,baixo=a.y<=b.y?b:a;
+  const gapV=baixo.y-(cima.y+cima.h);
+  if(gapV<-0.6*Math.min(cima.h,baixo.h)||gapV>Math.min(cima.h,baixo.h)*1.25)return false;
+  const ov=Math.min(cima.x+cima.w,baixo.x+baixo.w)-Math.max(cima.x,baixo.x);
+  if(ov<0.35*Math.min(cima.w,baixo.w))return false;
+  return true;
+ });
+ const finais=blocos.filter(b=>{
+  const areaImg=W*H;
+  if(b.w<W*0.04||b.h<H*0.02)return false;
+  if(b.w*b.h>areaImg*0.6)return false;
+  if(b.w/b.h<0.25||b.w/b.h>15)return false;
+  if(b.eArea<40)return false;
+  const dens=b.eArea/(b.w*b.h),fill=b.area/(b.w*b.h);
+  return dens>=0.03&&dens<=0.62&&fill>=0.3;
+ });
+ return {total:finais.length,caixas:finais.map(b=>[b.x/W,b.y/H,b.w/W,b.h/H])};
+}
+
+/* ===== Registro: contagem automatica de etiquetas por foto ===== */
+const REG_MAX_LADO=800;
+const REG_THUMB_LADO=300;
+const mobile = window.matchMedia("(max-width:680px)").matches;
+let regProcessando=false,regTemPreview=false,regPreviewId=null;
+function abrirFotoRegistro(){
+  if (nivelAtual()=="Visualizador" || mobile){
+    toast("Nível Visualizador/celular: acesso somente leitura.");
+    return;
+  }
+  if(regProcessando){toast("Aguarde a análise da foto atual.");return;}
+  const inp=document.getElementById("registroFoto");
+  if(!inp)return;inp.value="";inp.click();
+}
+function processarFotoRegistro(input){
+  if (nivelAtual()=="Visualizador" || mobile){
+    toast("Nível Visualizador/celular: acesso somente leitura.");
+    return;
+  }
+  const f=input&&input.files&&input.files[0];
+  if(f)processarArquivoRegistro(f);
+  if(input)input.value="";
+}
+function regEstadoUI(estado){
+ const drop=document.getElementById("regDrop"),vazio=document.getElementById("regEmpty"),work=document.getElementById("regWorking"),stage=document.getElementById("regStage"),res=document.getElementById("regResultado");
+ if(!drop)return;
+ drop.classList.toggle("has-file",estado!=="empty");
+ drop.classList.remove("drag");
+ if(vazio)vazio.hidden=estado!=="empty";
+ if(work)work.hidden=estado!=="working";
+ if(stage)stage.hidden=estado!=="preview";
+ if(res)res.hidden=estado!=="preview";
+}
+async function regCarregarImagem(file){
+ if(typeof createImageBitmap==="function"){
+  for(const opcoes of [{imageOrientation:"from-image"},undefined]){
+   try{
+    const bmp=opcoes?await createImageBitmap(file,opcoes):await createImageBitmap(file);
+    if(bmp&&bmp.width&&bmp.height)return{fonte:bmp,w:bmp.width,h:bmp.height,fechar:()=>{try{bmp.close();}catch(e){}}};
+    try{bmp.close();}catch(e){}
+   }catch(e){}
+  }
+ }
+ return await new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;if(!w||!h){try{URL.revokeObjectURL(url);}catch(e){}reject(new Error("imagem"));return;}resolve({fonte:img,w,h,fechar:()=>{try{URL.revokeObjectURL(url);}catch(e){}}});};
+  img.onerror=()=>{try{URL.revokeObjectURL(url);}catch(e){}reject(new Error("imagem"));};
+  img.src=url;
+ });
+}
+function regDesenharCaixas(ctx,W,H,caixas,lw,fs){
+ (caixas||[]).forEach((b,i)=>{
+  if(!Array.isArray(b)||b.length<4)return;
+  const x=b[0]*W,y=b[1]*H,w=b[2]*W,h=b[3]*H;
+  ctx.lineJoin="round";
+  ctx.lineWidth=lw+1.5;ctx.strokeStyle="rgba(255,255,255,.85)";ctx.strokeRect(x,y,w,h);
+  ctx.lineWidth=lw;ctx.strokeStyle="#16a34a";ctx.strokeRect(x,y,w,h);
+  const tag=String(i+1);
+  ctx.font=`800 ${fs}px Inter,"Segoe UI",Arial,sans-serif`;
+  const bw=Math.ceil(ctx.measureText(tag).width)+Math.round(fs*0.6),bh=Math.round(fs*1.35);
+  const bx=Math.max(0,Math.min(W-bw,x)),by=Math.max(0,Math.min(H-bh,y-bh));
+  ctx.fillStyle="rgba(22,163,74,.96)";
+  ctx.beginPath();
+  if(typeof ctx.roundRect==="function")ctx.roundRect(bx,by,bw,bh,Math.max(2,fs*0.3));else ctx.rect(bx,by,bw,bh);
+  ctx.fill();
+  ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(tag,bx+bw/2,by+bh/2+0.5);
+ });
+}
+async function processarArquivoRegistro(file){
+ if(nivelAtual()==="Visualizador"){toast("Nível Visualizador: acesso somente leitura.");return;}
+ if(regProcessando){toast("Aguarde a análise da foto atual.");return;}
+ if(!file)return;
+ const nome=String(file.name||"foto").slice(0,90);
+ if(file.type&&!/^image\//i.test(file.type)){toast("Selecione um arquivo de imagem (JPG, PNG ou WebP).");return;}
+ if(file.size>30*1024*1024){toast("Imagem muito grande. Use uma foto de até 30 MB.");return;}
+ regProcessando=true;
+ regEstadoUI("working");
+ let img=null;
+ try{
+  img=await regCarregarImagem(file);
+  const escala=Math.min(1,REG_MAX_LADO/Math.max(img.w,img.h));
+  const W=Math.max(1,Math.round(img.w*escala)),H=Math.max(1,Math.round(img.h*escala));
+  const cv=document.getElementById("regCanvas"),ov=document.getElementById("regOverlay");
+  if(!cv||!ov)throw new Error("dom");
+  cv.width=W;cv.height=H;
+  const cx=cv.getContext("2d",{willReadFrequently:true});
+  cx.clearRect(0,0,W,H);
+  cx.drawImage(img.fonte,0,0,W,H);
+  const res=analisarEtiquetasCanvas(cv)||{total:0,caixas:[]};
+  const total=Math.max(0,Number(res.total)||0);
+  const caixas=Array.isArray(res.caixas)?res.caixas:[];
+  ov.width=W;ov.height=H;
+  const ox=ov.getContext("2d");
+  ox.clearRect(0,0,W,H);
+  regDesenharCaixas(ox,W,H,caixas,Math.max(2,Math.round(W*0.0035)),Math.max(10,Math.round(W*0.018)));
+  const ts=Math.min(1,REG_THUMB_LADO/Math.max(W,H));
+  const tw=Math.max(1,Math.round(W*ts)),th=Math.max(1,Math.round(H*ts));
+  const tc=document.createElement("canvas");tc.width=tw;tc.height=th;
+  const tx=tc.getContext("2d");
+  tx.drawImage(cv,0,0,tw,th);
+  regDesenharCaixas(tx,tw,th,caixas,Math.max(1.5,Math.round(tw*0.012)),Math.max(9,Math.round(tw*0.055)));
+  let thumb="";try{thumb=tc.toDataURL("image/jpeg",0.62);}catch(e){}
+  const rec={id:Date.now(),date:agoraParaInput(),fileName:nome,count:total,thumb};
+  if(!Array.isArray(data.registros))data.registros=[];
+  data.registros.unshift(rec);
+  salvarLocal();
+  regTemPreview=true;
+  const badge=document.getElementById("regBadge");
+  if(badge)badge.textContent=total===0?"Nenhuma etiqueta":`${total} ${total===1?"etiqueta":"etiquetas"}`;
+  const ico=document.getElementById("regResultIco"),txt=document.getElementById("regResultTxt"),sub=document.getElementById("regResultSub");
+  if(ico)ico.classList.toggle("zero",total===0);
+  if(txt)txt.textContent=total===0?"Nenhuma etiqueta detectada":`${total} ${total===1?"etiqueta detectada":"etiquetas detectadas"}`;
+  if(sub)sub.textContent=(total===0?"Contagem 0 salva no histórico":"Salvo no histórico automaticamente")+" · "+nome;
+  regEstadoUI("preview");
+  renderRegistro();
+  toast(total===0?"Nenhuma etiqueta detectada. O registro 0 foi salvo no histórico.":`${total} ${total===1?"etiqueta detectada":"etiquetas detectadas"}. Registro salvo no histórico.`);
+ }catch(err){
+  regEstadoUI(regTemPreview?"preview":"empty");
+  toast("Não foi possível analisar a imagem. Tente outra foto (JPG ou PNG).");
+ }finally{
+  if(img&&img.fechar){try{img.fechar();}catch(e){}}
+  regProcessando=false;
+ }
+}
+function regThumbValido(t){return typeof t==="string"&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(t);}
+function regRotuloQtd(n){return n===1?"etiqueta":"etiquetas";}
+function renderRegistro(){
+ const lista=(Array.isArray(data.registros)?data.registros:[]).filter(r=>r&&typeof r==="object");
+ const qtd=lista.length;
+ const soma=lista.reduce((s,r)=>s+Math.max(0,Number(r.count)||0),0);
+ const maior=lista.reduce((m,r)=>Math.max(m,Math.max(0,Number(r.count)||0)),0);
+ const media=qtd?soma/qtd:0;
+ const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+ set("regTotalGeral",String(soma));
+ set("regContagens",String(qtd));
+ set("regMedia",qtd?media.toLocaleString("pt-BR",{minimumFractionDigits:media%1?1:0,maximumFractionDigits:1}):"0");
+ set("regMaior",String(maior));
+ set("regFootGeral",qtd?`Somando ${qtd} ${qtd===1?"contagem":"contagens"}`:"Nenhuma contagem registrada");
+ set("regFootContagens",qtd?"Fotos analisadas":"Envie uma foto para começar");
+ set("regFootMedia",qtd?"Etiquetas por contagem":"—");
+ set("regFootMaior",qtd?"Recorde em uma foto":"—");
+ set("regHistSub",qtd?`${qtd} ${qtd===1?"registro carregado":"registros carregados"} automaticamente`:"Os registros aparecem aqui automaticamente.");
+ const tb=document.getElementById("regHistorico");
+ if(!tb)return;
+ const ordenados=lista.filter(r=>r.id!=null&&Number.isFinite(Number(r.id))).sort((a,b)=>Number(b.id)-Number(a.id));
+ if(!ordenados.length){
+  tb.innerHTML=`<tr><td colspan="5" class="reg-empty-cell"><div class="empty">Nenhuma contagem registrada ainda.<br><span style="font-size:12px">Envie uma foto em "Nova contagem" para começar o histórico.</span></div></td></tr>`;
+  return;
+ }
+ const thumbIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2.6"/><circle cx="8.6" cy="9.4" r="1.6"/><path d="m3.8 17 4.6-4.4 3.4 3.1 3.2-3 5.2 4.6"/></svg>';
+ const eye='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>';
+ const lixo='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>';
+ tb.innerHTML=ordenados.map(r=>{
+  const id=String(Number(r.id));
+  const n=Math.max(0,Number(r.count)||0);
+  const nome=String(r.fileName||"Foto");
+  const thumbOk=regThumbValido(r.thumb);
+  const thumb=thumbOk?`<button type="button" class="reg-thumb" onclick="abrirPreviewRegistro(${id})" title="Ver análise" aria-label="Ver análise de ${esc(nome)}"><img src="${r.thumb}" alt="Foto analisada: ${esc(nome)}" loading="lazy"></button>`:`<span class="reg-thumb reg-thumb-empty" title="Sem miniatura">${thumbIcon}</span>`;
+  return `<tr><td>${thumb}</td><td>${fmtDataHora(r.date)}</td><td><span class="reg-file" title="${esc(nome)}">${esc(nome)}</span></td><td><span class="reg-count${n===0?" zero":""}">${n}</span></td><td class="action-col"><div class="icon-actions"><button class="btn outline icon-btn" onclick="abrirPreviewRegistro(${id})" title="Ver análise" aria-label="Ver análise">${eye}</button><button class="btn outline icon-btn danger" onclick="excluirRegistro(${id})" title="Excluir contagem" aria-label="Excluir contagem">${lixo}</button></div></td></tr>`;
+ }).join("");
+}
+function abrirPreviewRegistro(id){
+ const r=(data.registros||[]).find(x=>x&&Number(x.id)===Number(id));
+ if(!r)return;
+ regPreviewId=Number(r.id);
+ const n=Math.max(0,Number(r.count)||0);
+ const nome=String(r.fileName||"Foto");
+ const img=document.getElementById("regPreviewImg");
+ const stage=img?img.parentElement:null;
+ if(img){
+  if(regThumbValido(r.thumb)){img.src=r.thumb;img.hidden=false;if(stage)stage.hidden=false;}
+  else{img.removeAttribute("src");img.hidden=true;if(stage)stage.hidden=true;}
+ }
+ const t=document.getElementById("regPreviewTitle");
+ if(t)t.textContent=`Contagem · ${n} ${regRotuloQtd(n)}`;
+ const meta=document.getElementById("regPreviewMeta");
+ if(meta)meta.innerHTML=`<div><span>Arquivo</span><b>${esc(nome)}</b></div><div><span>Data e hora</span><b>${fmtDataHora(r.date)}</b></div><div><span>Etiquetas</span><b class="num">${n}</b></div>`;
+ const del=document.getElementById("regPreviewDel");
+ if(del)del.hidden=nivelAtual()==="Visualizador";
+ document.getElementById("regPreviewBg")?.classList.add("show");
+}
+function fecharPreviewRegistro(){document.getElementById("regPreviewBg")?.classList.remove("show");regPreviewId=null;}
+function excluirRegistro(id){
+ if(nivelAtual()==="Visualizador"){toast("Nível Visualizador: acesso somente leitura.");return;}
+ const i=(data.registros||[]).findIndex(x=>x&&Number(x.id)===Number(id));
+ if(i<0)return;
+ if(!confirm("Excluir esta contagem do histórico?"))return;
+ data.registros.splice(i,1);
+ if(regPreviewId!=null&&Number(regPreviewId)===Number(id))fecharPreviewRegistro();
+ salvarLocal();
+ renderRegistro();
+ toast("Contagem excluída do histórico.");
+}
+function sincronizarRegistrosLocais(){
+ try{
+  const salvo=JSON.parse(localStorage.getItem(CHAVE_TECHOS_LOCAL)||"null");
+  const locais=salvo&&salvo.data&&Array.isArray(salvo.data.registros)?salvo.data.registros:[];
+  if(!locais.length)return;
+  if(!Array.isArray(data.registros))data.registros=[];
+  const vistos=new Set(data.registros.map(r=>String(r&&r.id)));
+  let mudou=false;
+  locais.forEach(r=>{if(r&&typeof r==="object"&&r.id!=null&&!vistos.has(String(r.id))){data.registros.push(r);vistos.add(String(r.id));mudou=true;}});
+  if(mudou)data.registros.sort((a,b)=>(Number(b&&b.id)||0)-(Number(a&&a.id)||0));
+ }catch(e){}
+}
+(function(){
+ const drop=document.getElementById("regDrop");
+ if(!drop)return;
+ ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();if(regProcessando)return;if(e.dataTransfer)e.dataTransfer.dropEffect="copy";drop.classList.add("drag");}));
+ drop.addEventListener("dragleave",e=>{e.preventDefault();if(!drop.contains(e.relatedTarget))drop.classList.remove("drag");});
+ drop.addEventListener("drop",e=>{e.preventDefault();e.stopPropagation();drop.classList.remove("drag");const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)processarArquivoRegistro(f);});
+})();
 function render(){
  data.tasks.forEach(t=>{puxarAssuntoParaObservacao(t);puxarSetorDaOS(t);});
  const req=data.requests;
@@ -1207,9 +1672,9 @@ function render(){
  const repCondEl=document.getElementById("repEquipCond");
  if(repCondEl)repCondEl.innerHTML=["Em uso","Em manutenção","Aguardando peça"].map(c=>`<div class="rep-cond-item"><b>${data.equipment.filter(e=>e.condition===c).length}</b><span>${esc(c)}</span></div>`).join("");
  renderFilaRecentes();
-  renderUsuarios(); aplicarNivelAcesso(); salvarLocal(); reaplicarFiltros();
+  renderRegistro(); renderUsuarios(); aplicarNivelAcesso(); salvarLocal(); reaplicarFiltros();
 }
-function go(id){if(id==="usuarios"&&nivelAtual()!=="Administrador"){toast("Apenas administradores acessam a tela de usuários.");return;}const antiga=document.getElementById("fotoSection");if(antiga)antiga.remove();fotoAntesTemp=undefined;fotoDepoisTemp=undefined;closeModal();document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));document.querySelectorAll(".page-head").forEach(h=>h.hidden=h.dataset.head!==id);document.getElementById("crumb").textContent=({dashboard:"Painel principal",tasks:"Tarefas diárias",orders:"Ordens de serviço",employees:"Colaboradores",equipment:"Equipamentos",reports:"Relatórios",usuarios:"Usuários",configuracao:"Configuração"})[id];if(window.matchMedia("(max-width:680px)").matches){window.scrollTo({top:0,left:0,behavior:"auto"});const navAtivo=document.querySelector(".nav.active");if(navAtivo)navAtivo.scrollIntoView({block:"nearest",inline:"start",behavior:"smooth"});}if(id==="dashboard")renderFilaRecentes();}
+function go(id){if(id==="usuarios"&&nivelAtual()!=="Administrador"){toast("Apenas administradores acessam a tela de usuários.");return;}const antiga=document.getElementById("fotoSection");if(antiga)antiga.remove();fotoAntesTemp=undefined;fotoDepoisTemp=undefined;closeModal();document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));document.querySelectorAll(".page-head").forEach(h=>h.hidden=h.dataset.head!==id);document.getElementById("crumb").textContent=({dashboard:"Painel principal",tasks:"Tarefas diárias",orders:"Ordens de serviço",employees:"Colaboradores",equipment:"Equipamentos",reports:"Relatórios",registro:"Registro",usuarios:"Usuários",configuracao:"Configuração"})[id];if(window.matchMedia("(max-width:680px)").matches){window.scrollTo({top:0,left:0,behavior:"auto"});const navAtivo=document.querySelector(".nav.active");if(navAtivo)navAtivo.scrollIntoView({block:"nearest",inline:"start",behavior:"smooth"});}if(id==="dashboard")renderFilaRecentes();if(id==="registro"){sincronizarRegistrosLocais();renderRegistro();}}
 document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>go(n.dataset.view)));
 function filterTable(inputId,selectId,bodyId){const q=(document.getElementById(inputId)?.value||"").toLowerCase(),s=document.getElementById(selectId)?.value||"";document.querySelectorAll(`#${bodyId} tr`).forEach(tr=>{const text=tr.innerText.toLowerCase();tr.style.display=text.includes(q)&&(!s||text.includes(s.toLowerCase()))?"":"none";});}
 let orderCurrentPage=1;
@@ -1274,9 +1739,20 @@ function atualizarCoresOrdens(){document.querySelectorAll("#orderBody tr[data-id
 let editingTask=null,editingEmployee=null;
 let fotoAntesTemp=undefined,fotoDepoisTemp=undefined;
 function atualizarPreviewFoto(qual,data){const p=document.getElementById("fotoPrev"+qual);if(p)p.innerHTML=data?`<img src="${data}" alt="Foto ${qual.toLowerCase()}">`:'<span class="foto-empty">Sem foto</span>';const b=document.getElementById("fotoRemover"+qual);if(b)b.hidden=!data;}
-function lerFoto(input,qual){const file=input.files&&input.files[0];if(!file)return;const isMobile=/Mobi|Android/i.test(navigator.userAgent);const maxDim=isMobile?800:900;const quality=isMobile?0.75:0.82;
+function lerFoto(input,qual){
+  if (mobile || nivelAtual()=="Visualizador"){
+    toast("Nível Visualizador/celular: acesso somente leitura.");
+    return;
+  }
+  const file=input.files&&input.files[0];if(!file)return;const isMobile=/Mobi|Android/i.test(navigator.userAgent);const maxDim=isMobile?800:900;const quality=isMobile?0.75:0.82;
 if("createImageBitmap" in window){file.arrayBuffer().then(buf=>createImageBitmap(new Blob([buf],{type:file.type}))).then(bmp=>{const scale=Math.min(1,maxDim/Math.max(bmp.width,bmp.height));const cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(bmp.width*scale));cv.height=Math.max(1,Math.round(bmp.height*scale));const cx=cv.getContext("2d");cx.drawImage(bmp,0,0,cv.width,cv.height);bmp.close();const data=cv.toDataURL("image/jpeg",quality);if(qual==="Antes")fotoAntesTemp=data;else fotoDepoisTemp=data;atualizarPreviewFoto(qual,data);}).catch(()=>{URL.revokeObjectURL(URL.createObjectURL(file));toast("Não foi possível ler a imagem.");});}else{const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{const scale=Math.min(1,maxDim/Math.max(img.width,img.height));const cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);const data=cv.toDataURL("image/jpeg",quality);if(qual==="Antes")fotoAntesTemp=data;else fotoDepoisTemp=data;atualizarPreviewFoto(qual,data);};img.onerror=()=>{URL.revokeObjectURL(url);toast("Não foi possível ler a imagem.");};img.src=url;}}
-function removerFoto(qual){if(qual==="Antes")fotoAntesTemp=null;else fotoDepoisTemp=null;atualizarPreviewFoto(qual,null);}
+function removerFoto(qual){
+  if (mobile || nivelAtual()=="Visualizador"){
+    toast("Nível Visualizador/celular: acesso somente leitura.");
+    return;
+  }
+  if(qual==="Antes")fotoAntesTemp=null;else fotoDepoisTemp=null;atualizarPreviewFoto(qual,null);
+}
 function montarSecaoFotos(){fotoAntesTemp=undefined;fotoDepoisTemp=undefined;const antiga=document.getElementById("fotoSection");if(antiga)antiga.remove();const t=editingTask;const slot=(qual,atual)=>`<div class="foto-slot"><span>${qual}</span><div class="foto-preview" id="fotoPrev${qual}">${atual?`<img src="${atual}" alt="Foto ${qual.toLowerCase()}">`:'<span class="foto-empty">Sem foto</span>'}</div><div class="foto-actions"><label class="btn outline sm">Adicionar foto<input type="file" accept="image/*" id="fotoInput${qual}" onchange="lerFoto(this,'${qual}')"></label><button type="button" class="btn outline sm danger" id="fotoRemover${qual}" ${atual?"":"hidden"} onclick="removerFoto('${qual}')">Remover</button></div></div>`;const html=`<div class="foto-section" id="fotoSection"><div class="foto-head">Fotos do serviço</div><div class="foto-grid">${slot("Antes",t?t.fotoAntes:null)}${slot("Depois",t?t.fotoDepois:null)}</div></div>`;document.getElementById("formFields").insertAdjacentHTML("afterend",html);}
 function editTask(id){const t=data.tasks.find(x=>x.id===id);if(!t)return;puxarAssuntoParaObservacao(t);editingTask=t;openModal("task");document.getElementById("modalTitle").textContent="Editar tarefa";document.querySelectorAll("#dynamicForm [name]").forEach(el=>{const valor=t[el.name]??"";if(el.tagName==="SELECT"){if(valor&&equipmentOptions[el.name]&&!equipmentOptions[el.name].includes(valor)&&!(el.name==="tech"&&valor==="A definir"))equipmentOptions[el.name].push(valor);if(valor&&![...el.options].some(o=>o.value===valor)){const opt=document.createElement("option");opt.value=valor;opt.textContent=valor;el.insertBefore(opt,el.querySelector('option[value="__novo__"]'));}el.value=valor;}else el.value=(el.name==="date"||el.name==="end")?valorParaInputData(valor):valor;});syncAllCustomLabels();}
 function advance(id){const r=data.requests.find(x=>x.id===id);if(!r)return;const states=["Aberta","Em atendimento","Aguardando peça","Concluída"];const novo=states[(states.indexOf(r.status)+1)%states.length];aplicarStatusOS(r,novo);sincronizarStatusTarefaOS(r);render();toast("Status do atendimento atualizado.");}
